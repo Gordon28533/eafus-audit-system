@@ -1,0 +1,97 @@
+<!-- ==================== TAB 2: EXECUTIVE FLASH REPORT ==================== -->
+<section id="sheet-flash" class="sheet-content">
+  <div class="page-head">
+    <div><h2>Executive Flash Report</h2><p>One-page Red / Amber / Green position for leadership. Select a tile to list its findings below.</p></div>
+    <div class="page-actions">
+      <select class="input" id="flashLocationFilter" onchange="renderFlashReport()">
+        <option value="All">All Locations &amp; Centres</option>
+        <option value="Kumasi">Kumasi Takeover Centre</option>
+        <option value="Takoradi">Takoradi Takeover Centre</option>
+        <option value="Tema">Tema Takeover Centre</option>
+        <option value="Head Office">Head Office (Accra)</option>
+      </select>
+      <button class="btn gray" onclick="window.print()"><svg class="ic"><use href="#i-printer"/></svg>Print Flash Report</button>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE RAG RISK SUMMARY BOXES -->
+  <div class="rag-grid">
+    <div class="rag-box red" id="ragBoxRed" onclick="inspectRagCategory('red')" title="Click to view Red items directly below">
+      <span>Red — Critical Leadership Attention</span>
+      <strong id="ragRed">0</strong>
+      <p style="font-size:11px; margin-top:2px; opacity:0.9">High risk or overdue items requiring intervention</p>
+      <div class="rag-click-hint"><span>Show these findings</span><svg class="ic"><use href="#i-chev"/></svg></div>
+    </div>
+
+    <div class="rag-box amber" id="ragBoxAmber" onclick="inspectRagCategory('amber')" title="Click to view Amber items directly below">
+      <span>Amber — In Progress / Monitor</span>
+      <strong id="ragAmber">0</strong>
+      <p style="font-size:11px; margin-top:2px; opacity:0.9">Medium risk or scheduled actions on track</p>
+      <div class="rag-click-hint"><span>Show these findings</span><svg class="ic"><use href="#i-chev"/></svg></div>
+    </div>
+
+    <div class="rag-box green" id="ragBoxGreen" onclick="inspectRagCategory('green')" title="Click to view Green items directly below">
+      <span>Green — Resolved &amp; Controlled</span>
+      <strong id="ragGreen">0</strong>
+      <p style="font-size:11px; margin-top:2px; opacity:0.9">Fully validated and completed remediations</p>
+      <div class="rag-click-hint"><span>Show these findings</span><svg class="ic"><use href="#i-chev"/></svg></div>
+    </div>
+  </div>
+
+  <!-- INLINE DYNAMIC RAG INSPECTION PANEL -->
+  <div class="inspection-panel" id="ragInspectionPanel">
+    <div class="inspection-head">
+      <h3 id="ragPanelTitle">Selected Items Inspection</h3>
+      <button class="btn gray" style="padding:4px 10px; font-size:11px;" onclick="closeRagInspectionPanel()"><svg class="ic"><use href="#i-x"/></svg>Close</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Finding ID</th>
+            <th>Date Entered</th>
+            <th>Centre</th>
+            <th>Audit Engagement</th>
+            <th>Finding Title &amp; Root Cause</th>
+            <th>Department</th>
+            <th>Risk</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Progress</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ragPanelTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Critical Audit Findings Requiring Attention</h3>
+      <div id="flashMajorFindings"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Root-Cause Analysis by Department</h3>
+      <div id="flashRootCauses"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Priority Remediation Action Schedule</h3>
+      <div id="flashPriorityActions"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Executive Decisions &amp; Directives Required</h3>
+      <ul class="decision-bullets">
+        <li><b>Accountability Enforcement:</b> Designate clear department owners for all Red-rated issues; review progress weekly.</li>
+        <li><b>Evidence Verification:</b> Require formal supporting documentation before items are signed off by Internal Audit.</li>
+        <li><b>Preventative Self-Correction:</b> Instruct Centre Managers to utilise the Self-Service Portal to rectify exceptions prior to formal audits.</li>
+        <li><b>Resource Allocation:</b> Accelerate procurement of critical safety and compliance assets for Takoradi and Kumasi centres.</li>
+      </ul>
+    </div>
+  </div>
+</section>

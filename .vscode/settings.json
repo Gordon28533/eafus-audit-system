@@ -1,0 +1,16 @@
+{
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.rulers": [120],
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "files.exclude": { "dist": false },
+  "search.exclude": { "dist": true, "node_modules": true },
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "*.js": "${capture}.html",
+    "package.json": "package-lock.json, .editorconfig, .gitattributes, .gitignore"
+  },
+  "html.format.wrapLineLength": 0
+}

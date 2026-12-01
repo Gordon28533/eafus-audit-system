@@ -1,0 +1,26 @@
+<!-- CENTRE METRIC ADD / EDIT MODAL -->
+<div class="modal" id="centreMetricModal">
+<div class="modal-box">
+  <div class="modal-header">
+    <h3 id="centreMetricModalTitle">Add Metric Item</h3>
+    <button type="button" class="modal-close" onclick="closeModal('centreMetricModal')" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <form id="centreMetricForm">
+    <input type="hidden" id="cm_centre" value="">
+    <input type="hidden" id="cm_metricType" value="">
+    <input type="hidden" id="cm_itemId" value="">
+    <div class="form-row">
+      <label id="cm_title_label">Item Title / Heading</label>
+      <input class="input" id="cm_title_input" required placeholder="e.g. Executive Audit Charter Mandate">
+    </div>
+    <div class="form-row" style="margin-top:10px;">
+      <label id="cm_content_label">Detailed Statement / Content</label>
+      <textarea id="cm_content_input" class="input" style="min-height:140px;" required placeholder="Type detailed narrative..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn gray" onclick="closeModal('centreMetricModal')">Cancel</button>
+      <button type="submit" class="btn"><svg class="ic"><use href="#i-save"/></svg>Save Metric Item</button>
+    </div>
+  </form>
+</div>
+</div>

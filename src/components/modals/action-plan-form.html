@@ -1,0 +1,60 @@
+<!-- MANAGEMENT ACTION PLAN MODAL -->
+<div class="modal" id="mapModal">
+<div class="modal-box">
+  <div class="modal-header">
+    <h3 id="mapModalTitle"><svg class="ic"><use href="#i-plus"/></svg>Add Management Action Plan Item</h3>
+    <button type="button" class="modal-close" onclick="closeModal('mapModal')" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <form id="mapForm">
+    <input type="hidden" id="editMapRef" value="">
+    <div class="form-grid">
+      <div class="form-row">
+        <label>Reference (Ref)</label>
+        <input id="map_ref" required placeholder="e.g. 1 or MAP-001">
+      </div>
+      <div class="form-row">
+        <label>Priority Rating</label>
+        <select id="map_priority" required>
+          <option value="High">High</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Accepted (Y / N)</label>
+        <select id="map_accepted" required>
+          <option value="Y" selected>Y (Yes)</option>
+          <option value="N">N (No)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Office / Section Responsible</label>
+        <input id="map_office" required placeholder="e.g. FIN">
+      </div>
+      <div class="form-row">
+        <label>Target Date</label>
+        <input id="map_target" type="date" required>
+      </div>
+      <div class="form-row full">
+        <label>Recommendation</label>
+        <textarea id="map_recommendation" required placeholder="Enter audit recommendation..."></textarea>
+      </div>
+      <div class="form-row full">
+        <label>Management Comments</label>
+        <textarea id="map_comments" required placeholder="Enter management comments..."></textarea>
+      </div>
+      <div class="form-row full">
+        <label>Agreed Actions</label>
+        <textarea id="map_actions" required placeholder="Enter agreed action steps..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <span style="font-size:12px; color:var(--muted)">Saves directly into the integrated Management Action Plan register.</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn gray" onclick="closeModal('mapModal')">Cancel</button>
+        <button type="submit" class="btn" style="padding:10px 22px;"><svg class="ic"><use href="#i-save"/></svg>Save Action Plan</button>
+      </div>
+    </div>
+  </form>
+</div>
+</div>

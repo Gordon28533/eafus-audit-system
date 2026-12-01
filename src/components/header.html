@@ -1,0 +1,15 @@
+<header class="header">
+  <div class="header-left">
+    <div class="brand-mark" aria-hidden="true">AF</div>
+    <div style="min-width:0">
+      <h1>Enterprise Multi-Centre Audit Findings Unified System <span class="version-badge">{{VERSION}}</span></h1>
+      <p>Kumasi · Tema · Takoradi Takeover Centres &amp; Head Office (Accra)</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div class="autosave-pill"><span class="autosave-indicator" id="autoSaveIndicator"></span><span id="autoSaveText">Saved in browser</span></div>
+    <button class="btn-header" onclick="exportDataToPCFile()" title="Download a backup of all your work to this computer"><svg class="ic"><use href="#i-download"/></svg><span class="lbl">Save backup</span></button>
+    <button class="btn-header restore" onclick="document.getElementById('importFileInput').click()" title="Restore your work from a backup file"><svg class="ic"><use href="#i-upload"/></svg><span class="lbl">Restore backup</span></button>
+    <input type="file" id="importFileInput" style="display:none" accept=".json" onchange="importDataFromPCFile(event)">
+  </div>
+</header>

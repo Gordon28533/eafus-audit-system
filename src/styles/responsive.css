@@ -1,0 +1,25 @@
+/* Layout changes for small screens and reduced motion. */
+
+/* RESPONSIVE */
+@media (max-width: 1100px) { .header-left p { display: none; } }
+@media (max-width: 900px) {
+  .grid-2 { grid-template-columns: minmax(0,1fr); }
+  .header { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+  .container { padding: 18px 16px 32px; }
+  .autosave-pill { display: none; }
+}
+@media (max-width: 680px) {
+  .storage-banner { flex-wrap: wrap; align-items: flex-start; }
+  .storage-banner .grow { flex: 1 1 calc(100% - 84px); }
+  .storage-banner .btn { order: 3; margin-left: 28px; }
+  .centre-selector-bar { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .centre-sel-btn { padding: 0 10px; }
+  .centre-sel-btn .pill-badge { display: none; }
+  .page-head h2 { font-size: 20px; }
+  .rag-grid, .form-grid { grid-template-columns: minmax(0,1fr); }
+  .root-cause-row { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .report-sheet { padding: 28px 20px; }
+  .btn-header .lbl { display: none; }
+  .header-left h1 { white-space: normal; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

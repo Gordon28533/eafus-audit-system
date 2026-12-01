@@ -1,0 +1,64 @@
+/* The rich editor, pop-up forms (modals) and footer. */
+
+/* RICH EDITOR */
+.rich-editor-toolbar { display: flex; gap: 4px; background: var(--head); padding: 6px 8px; border-radius: 8px 8px 0 0; border: 1px solid #d0d5dd; border-bottom: 1px solid var(--line); flex-wrap: wrap; align-items: center; }
+.rich-btn { background: #fff; border: 1px solid #d0d5dd; height: 28px; padding: 0 9px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; color: var(--ink-2); display: inline-flex; align-items: center; gap: 5px; }
+.rich-btn .ic { width: 14px; height: 14px; }
+.rich-btn:hover { background: var(--accent-soft); border-color: #c7d7fe; color: var(--accent); }
+.toolbar-sep { width: 1px; height: 20px; background: #d0d5dd; margin: 0 4px; }
+.toolbar-group-label { font-size: 11px; font-weight: 600; color: var(--faint); margin: 0 2px 0 4px; }
+.rich-editable-box { min-height: 200px; max-height: 400px; overflow-y: auto; background: #fff; border: 1px solid #d0d5dd; border-top: 0; border-radius: 0 0 8px 8px; padding: 14px; font-size: 13.5px; color: var(--ink); line-height: 1.6; outline: none; }
+.rich-editable-box:focus { border-color: #84adff; box-shadow: 0 0 0 3px rgba(29,78,216,.12); }
+.rich-editable-box:empty:before { content: attr(placeholder); color: var(--faint); }
+.rich-editable-box table { border-collapse: collapse !important; margin: 12px 0 !important; border: 1px solid #d0d5dd !important; table-layout: fixed !important; width: 100%; min-width: 120px; max-width: 100% !important; position: relative; }
+.rich-editable-box table:hover { box-shadow: 0 0 0 2px #c7d7fe; }
+.rich-editable-box table.selected-table { box-shadow: 0 0 0 2px var(--accent); }
+.rich-editable-box td, .rich-editable-box th { border: 1px solid #d0d5dd !important; padding: 8px 10px !important; position: relative; word-wrap: break-word; overflow: hidden; outline: none; text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--ink); }
+.rich-editable-box td:focus, .rich-editable-box th:focus { background: var(--accent-soft); }
+.table-mover-handle { position: absolute; top: -22px; left: 0; background: var(--accent); color: #fff; font-size: 10.5px; padding: 2px 8px; border-radius: 4px 4px 0 0; cursor: pointer; display: none; z-index: 20; font-weight: 500; }
+.rich-editable-box table:hover .table-mover-handle { display: block; }
+.table-resizer-corner { position: absolute; bottom: -6px; right: -6px; width: 12px; height: 12px; background: var(--accent); cursor: nwse-resize; z-index: 25; border-radius: 3px; display: none; border: 2px solid #fff; }
+.rich-editable-box table:hover .table-resizer-corner { display: block; }
+.col-resizer { position: absolute; top: 0; right: 0; width: 6px; cursor: col-resize; user-select: none; height: 100%; z-index: 10; }
+.col-resizer:hover, .col-resizer.resizing { background: var(--accent); }
+.report-sheet table, #mlPreviewSheet table, .report-sub-section table { width: 100%; max-width: 100% !important; border-collapse: collapse !important; margin: 12px 0 !important; table-layout: fixed !important; min-width: 0 !important; }
+.report-sheet table td, .report-sheet table th, #mlPreviewSheet table td, #mlPreviewSheet table th, .report-sub-section table td, .report-sub-section table th { word-wrap: break-word !important; word-break: break-word !important; border: 1px solid var(--line) !important; white-space: normal; }
+
+/* MODALS & FORMS */
+.modal { display: none; position: fixed; inset: 0; background: rgba(16,24,40,.55); backdrop-filter: blur(3px); align-items: center; justify-content: center; padding: 24px; z-index: 999; }
+.modal-box { width: 100%; max-width: 1000px; background: #fff; border-radius: 14px; padding: 0; box-shadow: 0 24px 48px -12px rgba(16,24,40,.25); max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; }
+.modal-box > form { padding: 20px 24px 0; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 5; }
+.modal-header h3 { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); }
+.modal-close { background: none; border: 0; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; color: var(--muted); display: grid; place-items: center; }
+.modal-close:hover { background: var(--line-2); color: var(--ink); }
+.modal-close .ic { width: 18px; height: 18px; }
+.form-section-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; background: #fff; }
+.form-section-card h4 { font-size: 14px; color: var(--ink); font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.form-section-card.obs-card { border-color: #c7d7fe; background: #fafcff; }
+.form-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px 16px; }
+.form-row { display: flex; flex-direction: column; gap: 6px; }
+.form-row.full { grid-column: 1/-1; }
+.form-row label { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.form-row input, .form-row select, .form-row textarea { min-height: 38px; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid #d0d5dd !important; font-size: 13.5px; background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus { outline: none; border-color: #84adff !important; box-shadow: 0 0 0 3px rgba(29,78,216,.12); }
+.form-row select:disabled { background: var(--head); color: var(--muted); }
+.form-row textarea { resize: vertical; min-height: 64px; line-height: 1.5; }
+.modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px -24px 0; padding: 14px 24px; border-top: 1px solid var(--line); background: var(--head); position: sticky; bottom: 0; border-radius: 0 0 14px 14px; }
+.modal-footer > span { font-size: 12.5px !important; color: var(--muted) !important; }
+#centreMetricModal .modal-footer { justify-content: flex-end; }
+
+.footer { padding: 16px 28px; text-align: center; color: var(--faint); font-size: 12px; border-top: 1px solid var(--line); background: #fff; margin-top: auto; }
+
+.r { text-align: right !important; }
+.num { font-variant-numeric: tabular-nums; }
+td:first-child { white-space: nowrap; }
+#masterTable th:nth-child(5) { min-width: 230px; } #masterTable th:nth-child(4) { min-width: 150px; }
+.mini-progress { height: 6px; background: var(--line-2); border-radius: 999px; overflow: hidden; margin-top: 10px; width: 110px; }
+.mini-progress span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.compile-bar { align-items: flex-end; }
+.centre-selector-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.centre-sel-btn { min-width: 0; }
+.centre-sel-btn > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill-badge { white-space: nowrap; }
+.progress-label .badge { height: 20px; font-size: 11.5px; }

@@ -1,0 +1,31 @@
+/* What printed pages look like. */
+
+/* PRINT RULES: each Print button prints the tab it sits on */
+@media print {
+  body { background: white !important; color: black !important; }
+  .header, .tabs, .footer, .storage-banner, .no-print, .btn, .btn-small, .btn-action,
+  .rag-click-hint, .kpi-click-hint, .controls, .centre-selector-bar, .metric-tabs, .c5-subtabs,
+  .centre-banner-actions, .block-actions, .inspection-head button, .modal { display: none !important; }
+  .sheet-content { display: none !important; }
+  .sheet-content.active { display: block !important; }
+  .container { padding: 0 !important; max-width: 100% !important; }
+  .table-wrap { overflow: visible !important; box-shadow: none !important; }
+  .table-wrap table { min-width: 0 !important; }
+  .rag-box, .fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .rag-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  .page-actions, .storage-banner, .tabs { display: none !important; }
+  #sheet-managementletter > .page-head, #sheet-internalreport > .page-head { display: none !important; }
+  .page-head { margin-bottom: 12px; }
+  .page-head p { display: none; }
+}
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  .report-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+  .panel, .kpi-card-clickable, .rag-box, .table-wrap { box-shadow: none !important; }
+  .panel, .report-sub-section, .narrative-item, .root-cause-row { break-inside: avoid; }
+  /* Management Letter tab: only the letter itself */
+  #sheet-managementletter > .panel { display: none !important; }
+  #mlPreviewSheet { border: none !important; box-shadow: none !important; padding: 0 !important; max-width: 100% !important; margin: 0 !important; }
+  /* Report Dashboards tab: only the compiled report sheet */
+  #dashboard-box-Compile .report-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+<title>Enterprise Multi-Centre Audit Findings Unified System {{VERSION}}</title>
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/cards.css">
+<link rel="stylesheet" href="styles/tables-buttons.css">
+<link rel="stylesheet" href="styles/report-views.css">
+<link rel="stylesheet" href="styles/forms.css">
+<link rel="stylesheet" href="styles/responsive.css">
+<link rel="stylesheet" href="styles/print.css">
+</head>
+<body>
+<!-- @include components/icons.html -->
+<!-- @include components/header.html -->
+<!-- @include components/tabs.html -->
+
+<main class="container">
+  <!-- @include components/backup-notice.html -->
+  <!-- @include pages/dashboard.html -->
+  <!-- @include pages/flash-report.html -->
+  <!-- @include pages/self-service.html -->
+  <!-- @include pages/audit-reports.html -->
+  <!-- @include pages/registry.html -->
+  <!-- @include pages/action-plan.html -->
+  <!-- @include pages/management-letter.html -->
+</main>
+
+<!-- @include components/modals/letter-form.html -->
+<!-- @include components/modals/action-plan-form.html -->
+<!-- @include components/modals/finding-form.html -->
+<!-- @include components/modals/metric-item-form.html -->
+
+<footer class="footer">
+  Multi-Centre Audit Findings System ({{VERSION}}) | Takoradi, Kumasi, Tema &amp; Head Office (Accra) | Saved in this browser + PC backup files
+</footer>
+
+<!-- Scripts load in this order. Data first, then helpers, then pages, then the app starts. -->
+<script src="data/state.js"></script>
+<script src="data/sample-data.js"></script>
+<script src="data/storage.js"></script>
+<script src="data/records.js"></script>
+<script src="components/format.js"></script>
+<script src="components/navigation.js"></script>
+<script src="pages/dashboard.js"></script>
+<script src="pages/flash-report.js"></script>
+<script src="pages/self-service.js"></script>
+<script src="pages/audit-reports.js"></script>
+<script src="pages/audit-reports-view.js"></script>
+<script src="pages/audit-reports-5c.js"></script>
+<script src="pages/board-report.js"></script>
+<script src="pages/registry.js"></script>
+<script src="pages/action-plan.js"></script>
+<script src="pages/management-letter.js"></script>
+<script src="components/rich-editor.js"></script>
+<script src="components/record-modal.js"></script>
+<script src="components/backup-notice.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

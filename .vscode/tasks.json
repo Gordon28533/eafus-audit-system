@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "EAFUS: Start dev server", "type": "npm", "script": "dev", "isBackground": true, "problemMatcher": { "pattern": { "regexp": "^x$" }, "background": { "activesBegin": true, "beginsPattern": "\\[dev\\]", "endsPattern": "running at" } } },
+    { "label": "EAFUS: Build EAFUS.html", "type": "npm", "script": "build", "group": { "kind": "build", "isDefault": true }, "problemMatcher": [] },
+    { "label": "EAFUS: Check project rules", "type": "npm", "script": "check", "group": "test", "problemMatcher": [] }
+  ]
+}

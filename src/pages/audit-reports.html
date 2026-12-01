@@ -1,0 +1,49 @@
+<!-- ==================== TAB 4: INTERNAL AUDIT REPORT DASHBOARDS ==================== -->
+<section id="sheet-internalreport" class="sheet-content">
+  <div class="page-head">
+    <div><h2>Internal Audit Reports</h2><p>Choose a location to manage its Introduction, Scope, Objectives, Methodology and 5-C Observations, or compile the board report.</p></div>
+  </div>
+
+  <!-- 4-CENTRE SELECTOR BAR -->
+  <div class="centre-selector-bar">
+    <button class="centre-sel-btn active" id="selbtn-Kumasi" onclick="switchCentreReportDashboard('Kumasi')">
+      <span><svg class="ic"><use href="#i-building"/></svg>Kumasi</span>
+      <span class="pill-badge" id="badge-count-Kumasi">0</span>
+    </button>
+    <button class="centre-sel-btn" id="selbtn-Tema" onclick="switchCentreReportDashboard('Tema')">
+      <span><svg class="ic"><use href="#i-building"/></svg>Tema</span>
+      <span class="pill-badge" id="badge-count-Tema">0 items</span>
+    </button>
+    <button class="centre-sel-btn" id="selbtn-Takoradi" onclick="switchCentreReportDashboard('Takoradi')">
+      <span><svg class="ic"><use href="#i-building"/></svg>Takoradi</span>
+      <span class="pill-badge" id="badge-count-Takoradi">0 items</span>
+    </button>
+    <button class="centre-sel-btn" id="selbtn-HeadOffice" onclick="switchCentreReportDashboard('Head Office')">
+      <span><svg class="ic"><use href="#i-building"/></svg>Head Office</span>
+      <span class="pill-badge" id="badge-count-HeadOffice">0 items</span>
+    </button>
+    <button class="centre-sel-btn" id="selbtn-Compile" onclick="switchCentreReportDashboard('Compile')">
+      <span><svg class="ic"><use href="#i-file"/></svg>Board Report</span>
+      <span class="pill-badge">Print</span>
+    </button>
+  </div>
+
+  <!-- DYNAMIC CONTAINER FOR THE 4 CENTRE REPORT DASHBOARDS -->
+  <div id="centreDashboardsContainer"></div>
+
+  <!-- COMPILED BOARD REPORT VIEW -->
+  <div id="dashboard-box-Compile" class="centre-dashboard-box">
+    <div class="controls panel compile-bar">
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <h3>Print a report</h3>
+        <span style="font-size:13px; color:var(--muted);">Print the consolidated board report, one location, or a single finding.</span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:8px;">
+        <label style="font-weight:500; font-size:13px; color:var(--ink-2);">Report</label>
+        <select class="input" id="compileReportPrintSelector" onchange="renderCompiledReport()" style="min-width:320px;"></select>
+        <button class="btn blue" onclick="printSelectedReport()"><svg class="ic"><use href="#i-printer"/></svg><span id="printBtnLabel">Print Selected Report</span></button>
+      </div>
+    </div>
+    <div class="report-sheet" id="compiledReportContainer"></div>
+  </div>
+</section>

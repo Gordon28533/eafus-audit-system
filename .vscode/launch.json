@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Open EAFUS in Edge (with debugger)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "preLaunchTask": "EAFUS: Start dev server"
+    },
+    {
+      "name": "Open EAFUS in Chrome (with debugger)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "preLaunchTask": "EAFUS: Start dev server"
+    }
+  ]
+}

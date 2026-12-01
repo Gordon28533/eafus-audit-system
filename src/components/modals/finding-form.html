@@ -1,0 +1,181 @@
+<!-- COMPREHENSIVE ALL-IN-ONE "ADD NEW REPORT" MODAL -->
+<div class="modal" id="recordModal">
+<div class="modal-box">
+  <div class="modal-header">
+    <h3 id="modalTitle"><svg class="ic"><use href="#i-plus"/></svg>Add New Internal Audit Report (Comprehensive Metrics 1 to 5)</h3>
+    <button type="button" class="modal-close" onclick="closeModal('recordModal')" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <form id="recordForm">
+    <input type="hidden" id="editRecordId" value="">
+
+    <!-- REPORT HEADER ESSENTIALS -->
+    <div class="form-section-card" style="border-left:4px solid var(--blue-accent);">
+      <h4><svg class="ic"><use href="#i-file"/></svg>Report Engagement Identification</h4>
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Takeover Centre / Location</label>
+          <select id="f_centre" required onchange="populateCentreDefaultsIntoModal(this.value)">
+            <option value="Kumasi">Kumasi Takeover Centre</option>
+            <option value="Takoradi">Takoradi Takeover Centre</option>
+            <option value="Tema">Tema Takeover Centre</option>
+            <option value="Head Office">Head Office (Accra)</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Audit Engagement Name</label>
+          <input id="f_engagement" required placeholder="e.g. Warehouse Inventory &amp; Physical Safety Audit">
+        </div>
+
+        <div class="form-row">
+          <label>Department / Functional Area</label>
+          <input id="f_dept" required placeholder="e.g. Inventory Control &amp; Supply Chain">
+        </div>
+
+        <div class="form-row">
+          <label>Date of Report Entry</label>
+          <input id="f_entered" type="date" required>
+        </div>
+      </div>
+    </div>
+
+    <!-- METRIC 1: INTRODUCTION -->
+    <div class="form-section-card">
+      <h4>1. Introduction &amp; Background Mandate</h4>
+      <div class="form-row">
+        <label>Executive Introduction Statement (Context, legal authority, and organizational background)</label>
+        <textarea id="f_intro" placeholder="e.g. This Internal Audit assesses operational controls, statutory health and safety protocols, and asset security following regional takeover..."></textarea>
+      </div>
+    </div>
+
+    <!-- METRIC 2: SCOPE -->
+    <div class="form-section-card">
+      <h4>2. Scope &amp; Operational Boundaries</h4>
+      <div class="form-row">
+        <label>Operational Scope (Yards, warehouses, systems, cutoff dates, and auditable units included)</label>
+        <textarea id="f_scope" placeholder="e.g. Operational review encompasses Central Stores (Yards A &amp; B), dispatch terminals, and transit records between Jan 01 and Sept 16, 2026..."></textarea>
+      </div>
+    </div>
+
+    <!-- METRIC 3: OBJECTIVES -->
+    <div class="form-section-card">
+      <h4>3. Strategic Audit Objectives</h4>
+      <div class="form-row">
+        <label>Audit Objectives (List principal governance targets and statutory verifications)</label>
+        <textarea id="f_objectives" placeholder="e.g. 1. Verify compliance with National Workplace Safety Regulations.&#10;2. Evaluate inventory bin card accuracy and reconciliation."></textarea>
+      </div>
+    </div>
+
+    <!-- METRIC 4: METHODOLOGY -->
+    <div class="form-section-card">
+      <h4>4. Sampling Methodology &amp; Testing Procedures</h4>
+      <div class="form-row">
+        <label>Audit Methodology (Testing protocols, sample sizing, physical walkthroughs, and evidentiary testing)</label>
+        <textarea id="f_methodology" placeholder="e.g. 100% physical audit of critical emergency installations, random sampling of 120 live stock cards (60% coverage), and ledger reconciliations..."></textarea>
+      </div>
+    </div>
+
+    <!-- METRIC 5: OBSERVATIONS & UNDER OBSERVATIONS -->
+    <div class="form-section-card obs-card">
+      <h4>5. Observations &amp; 5-C Control Gaps Analysis</h4>
+      
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div class="form-row full">
+          <label style="font-weight:700; color:#1e3a8a;">Finding Title / Core Non-Compliance Issue</label>
+          <input id="f_title" required placeholder="e.g. Absence of fire suppression cylinders along active storage aisles" style="border:2px solid #bfdbfe;">
+        </div>
+
+        <div class="form-row">
+          <label>Risk Rating</label>
+          <select id="f_risk" required>
+            <option value="High">High Risk</option>
+            <option value="Medium">Medium Risk</option>
+            <option value="Low">Low Risk</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Date Identified</label>
+          <input id="f_identified" type="date" required>
+        </div>
+
+        <div class="form-row">
+          <label>Target Remediation Due Date</label>
+          <input id="f_due" type="date" required>
+        </div>
+
+        <div class="form-row">
+          <label>Remediation Progress (%)</label>
+          <input id="f_progress" type="number" min="0" max="100" value="0" required>
+        </div>
+      </div>
+
+      <div class="form-row full" style="margin-bottom:10px;">
+        <label><b>i. Criteria</b> (Standard, policy, regulation, or legal benchmark violated)</label>
+        <textarea id="f_criteria" placeholder="e.g. Factories, Offices &amp; Shops Act 1970 (Act 328) &amp; Corporate HSE Code Sec 4.2 requiring certified fire suppressors every 15 meters."></textarea>
+      </div>
+
+      <!-- WORD-STYLE EDITABLE TABLE & LAYOUT CONTROLS -->
+      <div class="form-row full" style="margin-bottom:10px;">
+        <label style="display:flex; justify-content:space-between; align-items:center;">
+          <span><b>ii. Conditions</b> (Freely Movable &amp; Resizable Table relative to Contents Area)</span>
+          <span style="font-size:11px; color:var(--blue-accent); font-weight:normal;"><svg class="ic"><use href="#i-info"/></svg>Drag bottom-right corner to make small/large; use alignment buttons to shift position!</span>
+        </label>
+        
+        <div class="rich-editor-toolbar">
+          <span class="toolbar-group-label">Text</span>
+          <button type="button" class="rich-btn" onclick="formatRichText('bold')" title="Bold"><b>B</b></button>
+          <button type="button" class="rich-btn" onclick="formatRichText('italic')" title="Italic"><i>I</i></button>
+          <button type="button" class="rich-btn" onclick="formatRichText('underline')" title="Underline"><u>U</u></button>
+          
+          <span class="toolbar-sep"></span>
+          <span class="toolbar-group-label">Word Table Controls</span>
+          <button type="button" class="rich-btn" onclick="insertTableIntoEditor()" title="Insert Table"><svg class="ic"><use href="#i-table"/></svg>Insert Table</button>
+          <button type="button" class="rich-btn" onclick="tableAction('addRow')" title="Add Row Below"><svg class="ic"><use href="#i-plus"/></svg>Row</button>
+          <button type="button" class="rich-btn" onclick="tableAction('deleteRow')" title="Delete Row"><svg class="ic"><use href="#i-minus"/></svg>Row</button>
+          <button type="button" class="rich-btn" onclick="tableAction('addColumn')" title="Add Column Right"><svg class="ic"><use href="#i-plus"/></svg>Col</button>
+          <button type="button" class="rich-btn" onclick="tableAction('deleteColumn')" title="Delete Column"><svg class="ic"><use href="#i-minus"/></svg>Col</button>
+
+          <span class="toolbar-sep"></span>
+          <span class="toolbar-group-label">Move &amp; Align</span>
+          <button type="button" class="rich-btn" onclick="alignSelectedTable('left')" title="Align Left"><svg class="ic"><use href="#i-al"/></svg>Left</button>
+          <button type="button" class="rich-btn" onclick="alignSelectedTable('center')" title="Align Center"><svg class="ic"><use href="#i-ac"/></svg>Center</button>
+          <button type="button" class="rich-btn" onclick="alignSelectedTable('right')" title="Align Right"><svg class="ic"><use href="#i-ar"/></svg>Right</button>
+
+          <span class="toolbar-sep"></span>
+          <span class="toolbar-group-label">Sizing &amp; Delete</span>
+          <button type="button" class="rich-btn" onclick="sizeSelectedTable('100%')" title="Full Width">Full</button>
+          <button type="button" class="rich-btn" onclick="sizeSelectedTable('50%')" title="Half Width">Half</button>
+          <button type="button" class="rich-btn" style="color:var(--danger);" onclick="deleteSelectedTable()" title="Delete Table"><svg class="ic"><use href="#i-trash"/></svg>Delete</button>
+          <button type="button" class="rich-btn" onclick="tableLayout('shade')" title="Cell Shading"><svg class="ic"><use href="#i-drop"/></svg>Shade</button>
+        </div>
+        
+        <div id="f_condition" class="rich-editable-box" contenteditable="true" placeholder="Type factual condition or paste Word/Excel tables directly here..." oninput="onEditorInput()" onfocus="applyResizersToTables()"></div>
+      </div>
+
+      <div class="form-row full" style="margin-bottom:10px;">
+        <label><b>iii. Causes</b> (Underlying root cause or systemic failure leading to the condition)</label>
+        <textarea id="f_cause" placeholder="e.g. Delays in vendor service contract renewal and absence of backup units in inventory."></textarea>
+      </div>
+
+      <div class="form-row full" style="margin-bottom:10px;">
+        <label><b>iv. Consequences</b> (Quantified business risk, safety liability, and financial exposure)</label>
+        <textarea id="f_consequence" placeholder="e.g. Extreme fire hazard, potential loss of stock valued at GHS 4.2M, and risk of regulatory seal-off."></textarea>
+      </div>
+
+      <div class="form-row full">
+        <label><b>v. Corrective Actions</b> (Agreed management remediation action, implementation timeline &amp; notes)</label>
+        <textarea id="f_notes" placeholder="e.g. Awaiting vendor deployment of replacement units; temporary water buckets placed. Maintenance team to verify weekly."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <span style="font-size:12px; color:var(--muted)">All metrics (1 to 5) are saved together into the database and synchronised across all tabs.</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn gray" onclick="closeModal('recordModal')">Cancel</button>
+        <button type="submit" class="btn" id="btnSaveRecord" style="padding:10px 22px;"><svg class="ic"><use href="#i-save"/></svg>Save Complete Report</button>
+      </div>
+    </div>
+  </form>
+</div>
+</div>

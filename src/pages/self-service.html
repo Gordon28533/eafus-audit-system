@@ -1,0 +1,108 @@
+<!-- ==================== TAB 3: SELF-SERVICE PORTAL ==================== -->
+<section id="sheet-selfservice" class="sheet-content">
+  <div class="page-head">
+    <div><h2>Self-Service Portal</h2><p>For business unit and centre managers: review control exceptions, record progress notes and mark items corrected before formal follow-up. Select a card to work on those items here.</p></div>
+  </div>
+
+  <!-- INTERACTIVE BUSINESS UNIT KPIS & RAG CARDS -->
+  <div class="kpis">
+    <div class="kpi-card-clickable red" id="selfCardRed" onclick="inspectSelfServiceCategory('red')" title="Click to inspect RED critical/overdue items right here">
+      <span class="kpi-title">Red (Critical / Overdue)</span>
+      <strong id="self_red">0</strong>
+      <div class="kpi-click-hint"><span>Show these items</span><svg class="ic"><use href="#i-chev"/></svg></div>
+    </div>
+
+    <div class="kpi-card-clickable amber" id="selfCardAmber" onclick="inspectSelfServiceCategory('amber')" title="Click to inspect AMBER open items right here">
+      <span class="kpi-title">Amber (In Progress)</span>
+      <strong id="self_amber">0</strong>
+      <div class="kpi-click-hint"><span>Show these items</span><svg class="ic"><use href="#i-chev"/></svg></div>
+    </div>
+
+    <div class="kpi-card-clickable green" id="selfCardGreen" onclick="inspectSelfServiceCategory('green')" title="Click to inspect GREEN resolved items right here">
+      <span class="kpi-title">Green (Self-Corrected)</span>
+      <strong id="self_green">0</strong>
+      <div class="kpi-click-hint"><span>Show these items</span><svg class="ic"><use href="#i-chev"/></svg></div>
+    </div>
+
+    <div class="kpi-card-clickable blue" id="selfCardChecks" onclick="inspectSelfServiceCategory('all')" title="Click to view ALL control checks right here">
+      <span class="kpi-title">Control Checks (Total)</span>
+      <strong id="self_total">0</strong>
+      <div class="kpi-click-hint"><span>Show these items</span><svg class="ic"><use href="#i-chev"/></svg></div>
+    </div>
+
+    <div class="kpi-card-clickable purple" id="selfCardScore" onclick="inspectSelfServiceCategory('score')" title="Click to inspect Compliance Score details">
+      <span class="kpi-title">Compliance Score</span>
+      <strong id="self_score">0%</strong>
+      <div class="kpi-click-hint"><span>How the score works</span><svg class="ic"><use href="#i-chev"/></svg></div>
+    </div>
+  </div>
+
+  <!-- INLINE SELF-SERVICE INSPECTION PANEL -->
+  <div class="inspection-panel" id="selfInspectionPanel">
+    <div class="inspection-head">
+      <h3 id="selfInspectionTitle">Selected Control Exceptions Inspection</h3>
+      <button class="btn gray" style="padding:4px 10px; font-size:11px;" onclick="closeSelfInspectionPanel()"><svg class="ic"><use href="#i-x"/></svg>Close</button>
+    </div>
+
+    <div id="selfScoreExplanation" style="display:none; background:#eff6ff; padding:10px 14px; border-radius:6px; font-size:12px; margin-bottom:12px; color:#1e40af; border:1px solid #bfdbfe;">
+      <b>Compliance Score Formula:</b> <code>Score = ((Total Control Checks - Overdue Checks) / Total Control Checks) * 100</code>. <br>
+      All items affecting the current department's compliance score are displayed in the inspection list below.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Finding ID</th>
+            <th>Centre</th>
+            <th>Control Exception / Issue</th>
+            <th>Risk</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Manager Progress Notes (Type &amp; Press Enter to Save)</th>
+            <th>Proactive Resolution</th>
+          </tr>
+        </thead>
+        <tbody id="selfInspectionTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span style="font-weight:600; font-size:13px;">Filter by Department / Unit:</span>
+      <select class="input" id="selfDeptFilter" onchange="renderSelfServicePortal()" style="min-width:240px;"></select>
+      <span style="font-weight:600; font-size:13px; margin-left:10px;">Filter by Centre:</span>
+      <select class="input" id="selfCentreFilter" onchange="renderSelfServicePortal()">
+        <option value="All">All Locations</option>
+        <option value="Kumasi">Kumasi</option>
+        <option value="Takoradi">Takoradi</option>
+        <option value="Tema">Tema</option>
+        <option value="Head Office">Head Office</option>
+      </select>
+    </div>
+    <label class="search"><svg class="ic"><use href="#i-search"/></svg><input class="input" id="selfSearch" placeholder="Search exceptions..." oninput="renderSelfServicePortal()" style="min-width:220px;"></label>
+  </div>
+
+  <!-- MAIN SELF-SERVICE CONTROL EXCEPTIONS TABLE -->
+  <div class="panel">
+    <h3>Department Control Exceptions Register</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Finding ID</th>
+            <th>Centre</th>
+            <th>Control Exception / Issue</th>
+            <th>Risk</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Manager Progress Notes (Press Enter to Save)</th>
+            <th>Proactive Resolution</th>
+          </tr>
+        </thead>
+        <tbody id="selfServiceTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>

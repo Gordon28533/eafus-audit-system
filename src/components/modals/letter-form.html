@@ -1,0 +1,75 @@
+<!-- MANAGEMENT LETTER GENERATOR / EDIT MODAL -->
+<div class="modal" id="mlModal">
+<div class="modal-box" style="max-width:960px;">
+  <div class="modal-header">
+    <h3 id="mlModalTitle"><svg class="ic"><use href="#i-plus"/></svg>Generate Consolidated Management Letter</h3>
+    <button type="button" class="modal-close" onclick="closeModal('mlModal')" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <form id="mlForm">
+    <input type="hidden" id="editMlRef" value="">
+    
+    <div class="form-grid">
+      <div class="form-row">
+        <label>Letter Reference ID</label>
+        <input id="ml_ref" required placeholder="e.g. ML-2026-02">
+      </div>
+      <div class="form-row">
+        <label>Date Issued</label>
+        <input id="ml_date" type="date" required>
+      </div>
+      <div class="form-row">
+        <label>Addressee / Recipient</label>
+        <input id="ml_addressee" required value="Board Audit Committee &amp; Chief Executive Officer">
+      </div>
+      <div class="form-row">
+        <label>Letter Status</label>
+        <select id="ml_status" required>
+          <option value="Draft">Draft</option>
+          <option value="Issued" selected>Issued</option>
+          <option value="Under Review">Under Review</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </div>
+      <div class="form-row full">
+        <label>Subject / Governance Focus</label>
+        <input id="ml_subject" required value="Consolidated Management Letter on Audit Findings Across Takeover Centres">
+      </div>
+      <div class="form-row full">
+        <label>Executive Transmittal Summary &amp; Introductory Statement</label>
+        <textarea id="ml_summary" required style="min-height:90px;" placeholder="Enter executive overview and governance conclusions..."></textarea>
+      </div>
+    </div>
+
+    <!-- FINDINGS CONSOLIDATION CHECKLIST -->
+    <div class="form-section-card" style="margin-top:16px;">
+      <h4 style="display:flex; justify-content:space-between; align-items:center;">
+        <span><svg class="ic"><use href="#i-file"/></svg>Select Audit Findings to Consolidate into this Letter</span>
+        <span style="font-size:11px; font-weight:normal; color:var(--muted);">Check findings from one or more centres to include in the executive summary package</span>
+      </h4>
+      <div style="max-height:240px; overflow-y:auto; border:1px solid var(--border); border-radius:6px; background:#fff;">
+        <table style="min-width:100%;">
+          <thead>
+            <tr style="background:#f8fafc;">
+              <th style="width:40px; text-align:center;"><input type="checkbox" id="mlSelectAll" onclick="toggleSelectAllMlFindings(this)"></th>
+              <th style="width:70px;">ID</th>
+              <th style="width:110px;">Centre</th>
+              <th style="width:160px;">Engagement</th>
+              <th>Finding Title</th>
+              <th style="width:80px;">Risk</th>
+            </tr>
+          </thead>
+          <tbody id="mlFindingsCheckboxList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <span style="font-size:12px; color:var(--muted)">Consolidates selected findings directly into a formal executive letter package.</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn gray" onclick="closeModal('mlModal')">Cancel</button>
+        <button type="submit" class="btn" style="padding:10px 22px;"><svg class="ic"><use href="#i-save"/></svg>Save &amp; Generate Letter</button>
+      </div>
+    </div>
+  </form>
+</div>
+</div>
