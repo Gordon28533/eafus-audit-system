@@ -27,7 +27,7 @@ function renderMasterTable(processed) {
     if (query && !JSON.stringify(f).toLowerCase().includes(query)) return;
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td><b>${escapeHtml(f.id)}</b></td>
+      <td><b>${escapeHtml(f.id)}</b>${stageBadgeHtml(f)}</td>
       <td>${fmtDate(f.entered)}</td>
       <td>${escapeHtml(f.centre)}</td>
       <td>${escapeHtml(f.engagement)}</td>
@@ -40,8 +40,9 @@ function renderMasterTable(processed) {
       <td class="num r">${f.daysOpen}</td>
       <td class="num r">${f.daysOverdue > 0 ? `<span style="color:var(--red); font-weight:600">${f.daysOverdue}</span>` : '—'}</td>
       <td>
-        <button class="btn-action btn-edit" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button>
-        <button class="btn-action btn-del" onclick="deleteRecord('${f.id}')"><svg class="ic"><use href="#i-trash"/></svg>Del</button>
+        <button class="btn-action btn-edit edit-only" onclick="openEditModal('${jsStr(f.id)}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button>
+        ${f._stage === 'draft' ? `<button class="btn-action btn-edit chief-only" onclick="publishFinding('${jsStr(f.id)}')" title="Make it visible to the centre"><svg class="ic"><use href="#i-send"/></svg>Publish</button>` : ''}
+        <button class="btn-action btn-del chief-only" onclick="archiveFinding('${jsStr(f.id)}')" title="Remove from the screens; kept in the database"><svg class="ic"><use href="#i-archive"/></svg>Archive</button>
       </td>
     `;
     tbody.appendChild(tr);

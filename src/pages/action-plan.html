@@ -3,7 +3,7 @@
   <div class="page-head">
     <div><h2>Management Action Plan (MAP) Register</h2><p>Audit recommendations with management responses, agreed actions, responsible sections and target dates.</p></div>
     <div class="page-actions">
-      <button class="btn" onclick="openMapModal()"><svg class="ic"><use href="#i-plus"/></svg>Add New Action Plan</button>
+      <button class="btn edit-only" onclick="openMapModal()"><svg class="ic"><use href="#i-plus"/></svg>Add New Action Plan</button>
       <button class="btn gray" onclick="exportMapCSV()"><svg class="ic"><use href="#i-download"/></svg>Export MAP CSV</button>
       <button class="btn gray" onclick="window.print()"><svg class="ic"><use href="#i-printer"/></svg>Print MAP Report</button>
       <label class="search"><svg class="ic"><use href="#i-search"/></svg><input class="input" id="filterMapSearch" placeholder="Search Action Plan..." oninput="renderMapTable()" style="min-width:220px;"></label>

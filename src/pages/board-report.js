@@ -134,7 +134,7 @@ function renderCompiledReport() {
   let sectionsHtml = '';
   targetCentres.forEach((c, idx) => {
     const cFindings = findings.filter(f => f.centre === c);
-    const m = centreMetrics[c] || defaultCentreMetrics[c];
+    const m = centreMetrics[c] || { intros: [], scopes: [], objectives: [], methodologies: [] };
 
     let introsHtml = (m.intros || []).map(i => `<p style="font-size:13px; margin-bottom:4px;"><b>${escapeHtml(i.title)}:</b> ${escapeHtml(i.content)}</p>`).join('');
     let scopesHtml = (m.scopes || []).map(s => `<p style="font-size:13px; margin-bottom:4px;"><b>${escapeHtml(s.title)}:</b> ${escapeHtml(s.content)}</p>`).join('');

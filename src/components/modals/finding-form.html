@@ -29,12 +29,12 @@
 
         <div class="form-row">
           <label>Department / Functional Area</label>
-          <input id="f_dept" required placeholder="e.g. Inventory Control &amp; Supply Chain">
+          <select id="f_dept" required></select>
         </div>
 
         <div class="form-row">
           <label>Date of Report Entry</label>
-          <input id="f_entered" type="date" required>
+          <input id="f_entered" readonly title="Set automatically when the finding is first saved" type="date" required>
         </div>
       </div>
     </div>
@@ -105,7 +105,7 @@
         </div>
 
         <div class="form-row">
-          <label>Remediation Progress (%)</label>
+          <label>Remediation Progress (%) <span style="font-weight:400;color:var(--muted)">— 100% closes it</span></label>
           <input id="f_progress" type="number" min="0" max="100" value="0" required>
         </div>
       </div>

@@ -1,4 +1,4 @@
-// Tab 3 - Self-Service Portal: managers update notes and mark items corrected.
+// Tab 3 - Self-Service Portal: managers see their findings and post dated progress notes.
 
 // ==================== TAB 3: SELF-SERVICE PORTAL ====================
 function populateSelfServiceDropdowns() {
@@ -9,14 +9,32 @@ function populateSelfServiceDropdowns() {
   depts.forEach(d => { const opt = document.createElement('option'); opt.value = d; opt.textContent = d; deptDrop.appendChild(opt); });
 }
 
+// Posts a new dated note to the finding's history (it never overwrites earlier notes)
 function saveManagerNote(id, noteVal) {
-  const idx = findings.findIndex(f => f.id === id);
-  if (idx !== -1) { findings[idx].notes = noteVal; saveToStorage(); renderAllViews(); }
+  if (noteVal.trim()) addProgressNote(id, noteVal);
 }
 
-function markSelfCorrected(id) {
-  const idx = findings.findIndex(f => f.id === id);
-  if (idx !== -1) { findings[idx].progress = 100; findings[idx].notes = 'SELF-CORRECTED: ' + (findings[idx].notes || ''); saveToStorage(); renderAllViews(); }
+// One table row, used by both the main list and the card drill-down
+function selfServiceRowHtml(f) {
+  return `
+    <td><b>${escapeHtml(f.id)}</b>${stageBadgeHtml(f)}</td>
+    <td>${escapeHtml(f.centre)}</td>
+    <td><strong>${escapeHtml(f.title)}</strong></td>
+    <td>${badgeHtml('risk', f.risk)}</td>
+    <td>${fmtDate(f.due)}</td>
+    <td>${badgeHtml('status', f.status)}</td>
+    <td>
+      ${f._stage !== 'closed' ? `<input class="input post-only" style="width:100%" placeholder="Add a progress note, then press Enter" onchange="saveManagerNote('${jsStr(f.id)}', this.value)">` : ''}
+      ${f._lastNote ? `<span class="last-note">Last note (${fmtDate(f._lastNoteAt)}): ${escapeHtml(f._lastNote)}</span>` : ''}
+    </td>
+    <td>${selfServiceStageHtml(f)}</td>`;
+}
+
+// What the last column says about where the finding is in the workflow
+function selfServiceStageHtml(f) {
+  if (f._stage === 'closed') return '<span class="badge success" style="font-size:10px;">Verified Resolved</span>';
+  if (f._stage === 'remediated') return '<span class="badge review" style="font-size:10px;">Awaiting validation</span>';
+  return '<span style="color:var(--muted);font-size:12px">Open — evidence upload comes in Phase 2</span>';
 }
 
 function inspectSelfServiceCategory(category, isRefresh = false) {
@@ -79,22 +97,7 @@ function inspectSelfServiceCategory(category, isRefresh = false) {
 
   list.forEach(f => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><b>${escapeHtml(f.id)}</b></td>
-      <td>${escapeHtml(f.centre)}</td>
-      <td><strong>${escapeHtml(f.title)}</strong></td>
-      <td>${badgeHtml('risk', f.risk)}</td>
-      <td>${fmtDate(f.due)}</td>
-      <td>${badgeHtml('status', f.status)}</td>
-      <td>
-        <input class="input" style="width:100%" value="${escapeHtml(f.notes || '')}" onchange="saveManagerNote('${f.id}', this.value)">
-      </td>
-      <td>
-        ${f.status !== 'Closed' 
-          ? `<button class="btn gray btn-small" onclick="markSelfCorrected('${f.id}')"><svg class="ic"><use href="#i-check"/></svg>Mark Corrected</button>` 
-          : `<span class="badge success" style="font-size:10px;">Verified Resolved</span>`}
-      </td>
-    `;
+    tr.innerHTML = selfServiceRowHtml(f);
     tbody.appendChild(tr);
   });
 }
@@ -142,7 +145,7 @@ function renderSelfServicePortal(processed) {
 
   list.forEach(f => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td><b>${escapeHtml(f.id)}</b></td><td>${escapeHtml(f.centre)}</td><td><strong>${escapeHtml(f.title)}</strong></td><td>${badgeHtml('risk', f.risk)}</td><td>${fmtDate(f.due)}</td><td>${badgeHtml('status', f.status)}</td><td><input class="input" style="width:100%" value="${escapeHtml(f.notes || '')}" onchange="saveManagerNote('${jsStr(f.id)}', this.value)"></td><td>${f.status !== 'Closed' ? `<button class="btn gray btn-small" onclick="markSelfCorrected('${jsStr(f.id)}')"><svg class="ic"><use href="#i-check"/></svg>Mark Corrected</button>` : `<span class="badge success" style="font-size:10px;">Verified Resolved</span>`}</td>`;
+    tr.innerHTML = selfServiceRowHtml(f);
     tbody.appendChild(tr);
   });
 }

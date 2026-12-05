@@ -1,6 +1,6 @@
 {
   "name": "eafus-audit-system",
-  "version": "2.5.0",
+  "version": "3.0.0-alpha.1",
   "description": "Enterprise Multi-Centre Audit Findings Unified System (EAFUS) for Kumasi, Tema, Takoradi and Head Office.",
   "private": true,
   "type": "module",

@@ -26,8 +26,8 @@ function renderMapTable() {
       <td style="white-space:nowrap">${fmtDate(item.target)}</td>
       <td class="no-print">
         <div style="display:flex; flex-direction:column; gap:6px;">
-          <button class="btn-small edit" onclick="openEditMapModal('${jsStr(item.ref)}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button>
-          <button class="btn-small delete" onclick="deleteMapRecord('${jsStr(item.ref)}')"><svg class="ic"><use href="#i-trash"/></svg>Del</button>
+          <button class="btn-small edit edit-only" onclick="openEditMapModal('${jsStr(item.ref)}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button>
+          <button class="btn-small delete edit-only" onclick="deleteMapRecord('${jsStr(item.ref)}')"><svg class="ic"><use href="#i-trash"/></svg>Del</button>
         </div>
       </td>
     `;
@@ -62,7 +62,7 @@ function openEditMapModal(refId) {
   document.getElementById('mapModal').style.display = 'flex';
 }
 
-document.getElementById('mapForm').addEventListener('submit', function(e) {
+document.getElementById('mapForm').addEventListener('submit', async function(e) {
   e.preventDefault();
   const editRef = document.getElementById('editMapRef').value;
   const payload = {
@@ -81,23 +81,13 @@ document.getElementById('mapForm').addEventListener('submit', function(e) {
     return;
   }
 
-  if (editRef) {
-    const idx = mapRecords.findIndex(x => x.ref === editRef);
-    if (idx !== -1) mapRecords[idx] = payload;
-  } else {
-    mapRecords.push(payload);
-  }
-
-  saveToStorage();
-  closeModal('mapModal');
-  renderMapTable();
+  const saved = await saveThenRefresh(() => saveActionPlan(editRef, payload));
+  if (saved) closeModal('mapModal');
 });
 
 function deleteMapRecord(refId) {
   if (!confirm('Are you sure you want to delete Management Action Plan Ref ' + refId + '?')) return;
-  mapRecords = mapRecords.filter(x => x.ref !== refId);
-  saveToStorage();
-  renderMapTable();
+  saveThenRefresh(() => removeActionPlan(refId));
 }
 
 function exportMapCSV() {

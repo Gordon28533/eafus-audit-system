@@ -71,7 +71,7 @@ function renderSummaryDashboard(processed) {
       <td>${escapeHtml(r.title)}</td>
       <td>${badgeHtml('risk', r.risk)}</td>
       <td>${badgeHtml('status', r.status)}</td>
-      <td><button class="btn-action btn-edit" onclick="openEditModal('${r.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button></td>
+      <td><button class="btn-action btn-edit edit-only" onclick="openEditModal('${r.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button></td>
     `;
     rBody.appendChild(tr);
   });

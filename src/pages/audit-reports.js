@@ -63,7 +63,7 @@ function openAddMetricSpecificModal(centre, fieldKey) {
 }
 
 function renderMetricItemsList(centreKey, metricType) {
-  const cData = centreMetrics[centreKey] || defaultCentreMetrics[centreKey];
+  const cData = centreMetrics[centreKey] || { intros: [], scopes: [], objectives: [], methodologies: [] };
   const items = cData[metricType] || [];
 
   if (items.length === 0) {
@@ -75,8 +75,8 @@ function renderMetricItemsList(centreKey, metricType) {
       <div class="block-header">
         <h4>${escapeHtml(item.title)}</h4>
         <div class="block-actions">
-          <button class="btn-small edit" onclick="openEditCentreMetricItemModal('${centreKey}', '${metricType}', '${item.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button>
-          <button class="btn-small delete" onclick="deleteCentreMetricItem('${centreKey}', '${metricType}', '${item.id}')"><svg class="ic"><use href="#i-trash"/></svg>Delete</button>
+          <button class="btn-small edit edit-only" onclick="openEditCentreMetricItemModal('${centreKey}', '${metricType}', '${item.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button>
+          <button class="btn-small delete edit-only" onclick="deleteCentreMetricItem('${centreKey}', '${metricType}', '${item.id}')"><svg class="ic"><use href="#i-trash"/></svg>Delete</button>
         </div>
       </div>
       <div class="block-content">${escapeHtml(item.content)}</div>
@@ -104,7 +104,7 @@ function openAddCentreMetricItemModal(centreKey, metricType) {
 }
 
 function openEditCentreMetricItemModal(centreKey, metricType, itemId) {
-  const cData = centreMetrics[centreKey] || defaultCentreMetrics[centreKey];
+  const cData = centreMetrics[centreKey] || { intros: [], scopes: [], objectives: [], methodologies: [] };
   const item = (cData[metricType] || []).find(x => x.id === itemId);
   if (!item) return;
 
@@ -128,13 +128,10 @@ function openEditCentreMetricItemModal(centreKey, metricType, itemId) {
 
 function deleteCentreMetricItem(centreKey, metricType, itemId) {
   if (!confirm('Are you sure you want to delete this metric entry?')) return;
-  if (!centreMetrics[centreKey]) centreMetrics[centreKey] = JSON.parse(JSON.stringify(defaultCentreMetrics[centreKey]));
-  centreMetrics[centreKey][metricType] = (centreMetrics[centreKey][metricType] || []).filter(x => x.id !== itemId);
-  saveToStorage();
-  renderAllViews();
+  saveThenRefresh(() => removeSection(itemId));
 }
 
-document.getElementById('centreMetricForm').addEventListener('submit', function(e) {
+document.getElementById('centreMetricForm').addEventListener('submit', async function(e) {
   e.preventDefault();
   const centre = document.getElementById('cm_centre').value;
   const metricType = document.getElementById('cm_metricType').value;
@@ -142,24 +139,6 @@ document.getElementById('centreMetricForm').addEventListener('submit', function(
   const title = document.getElementById('cm_title_input').value;
   const content = document.getElementById('cm_content_input').value;
 
-  if (!centreMetrics[centre]) {
-    centreMetrics[centre] = JSON.parse(JSON.stringify(defaultCentreMetrics[centre] || { intros:[], scopes:[], objectives:[], methodologies:[] }));
-  }
-  if (!centreMetrics[centre][metricType]) {
-    centreMetrics[centre][metricType] = [];
-  }
-
-  if (itemId) {
-    const idx = centreMetrics[centre][metricType].findIndex(x => x.id === itemId);
-    if (idx !== -1) {
-      centreMetrics[centre][metricType][idx] = { id: itemId, title, content };
-    }
-  } else {
-    const newId = 'm-' + Date.now();
-    centreMetrics[centre][metricType].push({ id: newId, title, content });
-  }
-
-  saveToStorage();
-  closeModal('centreMetricModal');
-  renderAllViews();
+  const saved = await saveThenRefresh(() => saveSection(centre, metricType, itemId, title, content));
+  if (saved) closeModal('centreMetricModal');
 });

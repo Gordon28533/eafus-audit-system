@@ -31,21 +31,29 @@ Think of the app as a **school building**:
     is what happens in the room when you click things.
   - **`components/`** holds things **every room shares**: the header at the top, the tab bar, the icons,
     the pop-up forms, and small helpers that make text look neat.
-  - **`data/`** is the **filing cabinet**. It keeps the sample findings, remembers your work in the browser,
-    and makes backup files.
+  - **`data/`** is the **post office**. It signs people in, fetches their findings from the shared
+    database, and sends their changes back.
+  - **`vendor/`** holds **borrowed tools** written by other people (the Supabase connector and DOMPurify,
+    which cleans pasted tables). We never edit these files.
   - **`styles/`** is the **paint and furniture**: colours, fonts, spacing, and how pages print.
   - **`index.html`** is the **front door**. It lists every piece and says what order to put them in.
   - **`main.js`** is the **bell that starts the school day**: it runs once when the page opens.
 - **`tools/`** holds the **workers**. `build` glues every piece into one file, `dev` shows you a live
   preview while you work, and `check` makes sure the rules are followed.
+- **`supabase/`** is the **rule book for the shared database**: the SQL that builds it and the security tests.
+- **`tests/`** holds the **inspector**: a robot that signs in as each role and clicks through the app.
 - **`dist/`** is the **finished building**: `EAFUS.html`, made by `npm run build`. Never edit it by hand,
   because it gets rebuilt.
 - **`.vscode/`** holds VS Code settings, tasks (build, dev, check) and the F5 launch setup.
 
 ## Where your data lives
 
-Everything you enter is saved in the browser you use, on the PC you use. Use **Save backup** in the header
-regularly, and **Restore backup** to load your work on another PC or browser.
+Since v3.0 everything is saved in one shared Supabase database (project *EAFUS Audit System*, London region).
+Everyone signs in with their own email and password, and the database itself decides what each person may
+see and change, based on their role and their centre/department. The app needs an internet connection.
+
+Accounts are created by the System Administrator (no public sign-up). The Chief Auditor can download a
+JSON export from the Findings Registry, and can import an old v2.5 backup file once.
 
 ## Releasing a new version
 

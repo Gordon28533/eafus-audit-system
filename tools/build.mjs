@@ -21,18 +21,21 @@ export function build({ dev = false } = {}) {
     css.push(`/* ---- ${rel} ---- */\n${read(rel).trimEnd()}`);
     return '';
   });
-  html = html.replace('</head>', `<style>\n${css.join('\n\n')}\n</style>\n</head>`);
+  html = html.replace('</head>', () => `<style>\n${css.join('\n\n')}\n</style>\n</head>`);
 
   // 3. Our own scripts are copied in, in the same order as index.html lists them
   const js = [];
   html = html.replace(/<script src="((?!https?:)[\w./-]+)"><\/script>\n?/g, (_, rel) => {
-    js.push(`// ---- ${rel} ----\n${read(rel).trimEnd()}`);
+    // '<!--' and '</script' inside code would confuse the browser's HTML reader, so they are written a safe way
+    const code = read(rel).trimEnd().replaceAll('<!--', '<\\!--').replaceAll('</script', '<\\/script');
+    js.push(`// ---- ${rel} ----\n${code}`);
     return '';
   });
   const devReload = dev
     ? `\n// ---- dev only: reload the page when a file changes ----\n(() => { let v; setInterval(async () => { try { const n = await (await fetch('/__version')).text(); if (v && n !== v) location.reload(); v = n; } catch (e) {} }, 800); })();`
     : '';
-  html = html.replace('</body>', `<script>\n${js.join('\n\n')}${devReload}\n</script>\n</body>`);
+  // (a function is used so '$' signs inside library code are never treated as special)
+  html = html.replace('</body>', () => `<script>\n${js.join('\n\n')}${devReload}\n</script>\n</body>`);
 
   // 4. One version number for the whole app, taken from package.json
   html = html.replaceAll('{{VERSION}}', 'v' + pkg.version);

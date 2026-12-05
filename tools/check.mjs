@@ -1,5 +1,5 @@
 // Check: makes sure the project still follows its rules before you commit.
-//  - no file in src/ is over 300 lines
+//  - no file in src/ is over 300 lines (src/vendor is skipped: those are outside libraries)
 //  - the build works
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -13,7 +13,7 @@ const problems = [];
 function walk(dir) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
-    if (statSync(p).isDirectory()) { walk(p); continue; }
+    if (statSync(p).isDirectory()) { if (name !== 'vendor') walk(p); continue; }  // vendor/ = other people's libraries, not our code
     const lines = readFileSync(p, 'utf8').split('\n').length;
     if (lines > LIMIT) problems.push(`${relative(ROOT, p)} has ${lines} lines (limit ${LIMIT}). Split it into smaller files.`);
   }

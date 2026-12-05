@@ -7,7 +7,7 @@ function buildCentreReportDashboards(processed) {
   CENTRES.forEach(c => {
     const safeKey = c === 'Head Office' ? 'HeadOffice' : c;
     const cFindings = processed.filter(f => f.centre === c);
-    const m = centreMetrics[c] || defaultCentreMetrics[c];
+    const m = centreMetrics[c] || { intros: [], scopes: [], objectives: [], methodologies: [] };
 
     const badgeEl = document.getElementById(`badge-count-${safeKey}`);
     if (badgeEl) badgeEl.textContent = plural(cFindings.length, 'finding');
@@ -27,7 +27,7 @@ function buildCentreReportDashboards(processed) {
           <p>Comprehensive evaluation metric suite: Introduction, Scope, Objectives, Methodology &amp; 5-C Observations.</p>
         </div>
         <div class="centre-banner-actions">
-          <button class="btn" onclick="openAddModal('${c}')"><svg class="ic"><use href="#i-plus"/></svg>Add New Report</button>
+          <button class="btn edit-only" onclick="openAddModal('${c}')"><svg class="ic"><use href="#i-plus"/></svg>Add New Report</button>
           <button class="btn gray" onclick="exportCSV('${c}')"><svg class="ic"><use href="#i-download"/></svg>Export ${c} CSV</button>
         </div>
       </div>
@@ -58,7 +58,7 @@ function buildCentreReportDashboards(processed) {
               <span style="font-size:12px; color:var(--muted)">Background charter, organizational restructuring mandate, and leadership authority.</span>
             </div>
             <div style="display:flex; gap:8px;">
-              <button class="btn gray" onclick="openAddCentreMetricItemModal('${c}', 'intros')"><svg class="ic"><use href="#i-plus"/></svg>Add New Introduction</button>
+              <button class="btn gray edit-only" onclick="openAddCentreMetricItemModal('${c}', 'intros')"><svg class="ic"><use href="#i-plus"/></svg>Add New Introduction</button>
             </div>
           </div>
           <div id="container-intros-${safeKey}">${renderMetricItemsList(c, 'intros')}</div>
@@ -73,7 +73,7 @@ function buildCentreReportDashboards(processed) {
               <span style="font-size:12px; color:var(--muted)">Audited warehouses, regional yards, logistics routes, and period cut-offs.</span>
             </div>
             <div style="display:flex; gap:8px;">
-              <button class="btn gray" onclick="openAddCentreMetricItemModal('${c}', 'scopes')"><svg class="ic"><use href="#i-plus"/></svg>Add New Scope</button>
+              <button class="btn gray edit-only" onclick="openAddCentreMetricItemModal('${c}', 'scopes')"><svg class="ic"><use href="#i-plus"/></svg>Add New Scope</button>
             </div>
           </div>
           <div id="container-scopes-${safeKey}">${renderMetricItemsList(c, 'scopes')}</div>
@@ -88,7 +88,7 @@ function buildCentreReportDashboards(processed) {
               <span style="font-size:12px; color:var(--muted)">Mandated regulatory verification targets and control evaluation goals.</span>
             </div>
             <div style="display:flex; gap:8px;">
-              <button class="btn gray" onclick="openAddCentreMetricItemModal('${c}', 'objectives')"><svg class="ic"><use href="#i-plus"/></svg>Add New Objective</button>
+              <button class="btn gray edit-only" onclick="openAddCentreMetricItemModal('${c}', 'objectives')"><svg class="ic"><use href="#i-plus"/></svg>Add New Objective</button>
             </div>
           </div>
           <div id="container-objectives-${safeKey}">${renderMetricItemsList(c, 'objectives')}</div>
@@ -103,7 +103,7 @@ function buildCentreReportDashboards(processed) {
               <span style="font-size:12px; color:var(--muted)">Sample sizes, verification testing rates, and field walkthrough procedures.</span>
             </div>
             <div style="display:flex; gap:8px;">
-              <button class="btn gray" onclick="openAddCentreMetricItemModal('${c}', 'methodologies')"><svg class="ic"><use href="#i-plus"/></svg>Add New Methodology</button>
+              <button class="btn gray edit-only" onclick="openAddCentreMetricItemModal('${c}', 'methodologies')"><svg class="ic"><use href="#i-plus"/></svg>Add New Methodology</button>
             </div>
           </div>
           <div id="container-methodologies-${safeKey}">${renderMetricItemsList(c, 'methodologies')}</div>
@@ -148,7 +148,7 @@ function buildCentreReportDashboards(processed) {
           <div class="c5-subcontent c5view-${safeKey} ${activeC5 === 'criteria' ? 'active' : ''}" id="c5view-${safeKey}-criteria">
             <div class="hint-box">
               <span><svg class="ic"><use href="#i-info"/></svg><b>Example Criteria Benchmark:</b> <i>"Factories, Offices &amp; Shops Act 1970 (Act 328) &amp; Corporate HSE Code Sec 4.2 requiring certified fire suppressors every 15 meters."</i></span>
-              <button class="btn blue btn-small" onclick="openAddMetricSpecificModal('${c}', 'criteria')"><svg class="ic"><use href="#i-plus"/></svg>Add New Criteria</button>
+              <button class="btn blue btn-small edit-only" onclick="openAddMetricSpecificModal('${c}', 'criteria')"><svg class="ic"><use href="#i-plus"/></svg>Add New Criteria</button>
             </div>
             <div class="table-wrap">
               <table>
@@ -161,7 +161,7 @@ function buildCentreReportDashboards(processed) {
           <div class="c5-subcontent c5view-${safeKey} ${activeC5 === 'condition' ? 'active' : ''}" id="c5view-${safeKey}-condition">
             <div class="hint-box">
               <span><svg class="ic"><use href="#i-info"/></svg><b>Example Factual Condition:</b> <i>"Walkthrough inspection revealed zero fire suppression cylinders deployed along active logistics storage aisles."</i></span>
-              <button class="btn blue btn-small" onclick="openAddMetricSpecificModal('${c}', 'condition')"><svg class="ic"><use href="#i-plus"/></svg>Add New Condition</button>
+              <button class="btn blue btn-small edit-only" onclick="openAddMetricSpecificModal('${c}', 'condition')"><svg class="ic"><use href="#i-plus"/></svg>Add New Condition</button>
             </div>
             <div class="table-wrap">
               <table>
@@ -174,7 +174,7 @@ function buildCentreReportDashboards(processed) {
           <div class="c5-subcontent c5view-${safeKey} ${activeC5 === 'cause' ? 'active' : ''}" id="c5view-${safeKey}-cause">
             <div class="hint-box">
               <span><svg class="ic"><use href="#i-info"/></svg><b>Example Root Cause:</b> <i>"Delays in vendor service contract renewal and absence of backup units."</i></span>
-              <button class="btn blue btn-small" onclick="openAddMetricSpecificModal('${c}', 'cause')"><svg class="ic"><use href="#i-plus"/></svg>Add New Causes</button>
+              <button class="btn blue btn-small edit-only" onclick="openAddMetricSpecificModal('${c}', 'cause')"><svg class="ic"><use href="#i-plus"/></svg>Add New Causes</button>
             </div>
             <div class="table-wrap">
               <table>
@@ -187,7 +187,7 @@ function buildCentreReportDashboards(processed) {
           <div class="c5-subcontent c5view-${safeKey} ${activeC5 === 'consequence' ? 'active' : ''}" id="c5view-${safeKey}-consequence">
             <div class="hint-box">
               <span><svg class="ic"><use href="#i-info"/></svg><b>Example Risk Consequence:</b> <i>"Extreme fire hazard, potential loss of stock valued at GHS 4.2M, and risk of regulatory seal-off."</i></span>
-              <button class="btn blue btn-small" onclick="openAddMetricSpecificModal('${c}', 'consequence')"><svg class="ic"><use href="#i-plus"/></svg>Add New Consequences</button>
+              <button class="btn blue btn-small edit-only" onclick="openAddMetricSpecificModal('${c}', 'consequence')"><svg class="ic"><use href="#i-plus"/></svg>Add New Consequences</button>
             </div>
             <div class="table-wrap">
               <table>
@@ -200,7 +200,7 @@ function buildCentreReportDashboards(processed) {
           <div class="c5-subcontent c5view-${safeKey} ${activeC5 === 'actions' ? 'active' : ''}" id="c5view-${safeKey}-actions">
             <div class="hint-box">
               <span><svg class="ic"><use href="#i-info"/></svg><b>Example Corrective Action:</b> <i>"Awaiting vendor deployment of replacement units; temporary water buckets placed."</i></span>
-              <button class="btn blue btn-small" onclick="openAddMetricSpecificModal('${c}', 'notes')"><svg class="ic"><use href="#i-plus"/></svg>Add New Corrective Action</button>
+              <button class="btn blue btn-small edit-only" onclick="openAddMetricSpecificModal('${c}', 'notes')"><svg class="ic"><use href="#i-plus"/></svg>Add New Corrective Action</button>
             </div>
             <div class="table-wrap">
               <table>

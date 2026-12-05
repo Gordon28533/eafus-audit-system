@@ -1,13 +1,15 @@
 <!-- ==================== TAB 5: MASTER FINDINGS REGISTRY ==================== -->
 <section id="sheet-all" class="sheet-content">
   <div class="page-head">
-    <div><h2>Master Findings Registry</h2><p>Every finding across all locations, with status, progress and ageing. Use search, or open a dashboard card to filter.</p></div>
+    <div><h2>Master Findings Registry</h2><p>Every finding you have access to, with status, progress and ageing. Use search, or open a dashboard card to filter.</p></div>
   </div>
   <div class="controls">
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-      <button class="btn" onclick="openAddModal()"><svg class="ic"><use href="#i-plus"/></svg>Add New Report</button>
+      <button class="btn edit-only" onclick="openAddModal()"><svg class="ic"><use href="#i-plus"/></svg>Add New Report</button>
       <button class="btn gray" onclick="exportCSV('all')"><svg class="ic"><use href="#i-download"/></svg>Export Master CSV</button>
-      <button class="btn gray" onclick="resetDefaultData()"><svg class="ic"><use href="#i-reset"/></svg>Reset Sample Data</button>
+      <button class="btn gray chief-only" onclick="exportDataToPCFile()" title="Download everything you can see as a JSON file"><svg class="ic"><use href="#i-download"/></svg>Export JSON</button>
+      <button class="btn gray chief-only" onclick="document.getElementById('importFileInput').click()" title="One-time import of a v2.5 backup file into the database"><svg class="ic"><use href="#i-upload"/></svg>Import v2.5 backup</button>
+      <input type="file" id="importFileInput" style="display:none" accept=".json" onchange="importV2BackupFile(event)">
 
       <span class="active-filter-badge" id="filterPill">
         <span id="filterPillText">Filter Active</span>

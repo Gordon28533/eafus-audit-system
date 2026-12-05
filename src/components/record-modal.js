@@ -1,4 +1,4 @@
-// The Add / Edit finding form: opening it, filling it, saving and deleting findings.
+// The Add / Edit finding form: opening it, filling it and saving it to the database.
 
 function populateCentreDefaultsIntoModal(centreName) {
   const introEl = document.getElementById('f_intro');
@@ -6,17 +6,36 @@ function populateCentreDefaultsIntoModal(centreName) {
   const objEl = document.getElementById('f_objectives');
   const methEl = document.getElementById('f_methodology');
 
-  const cData = centreMetrics[centreName] || defaultCentreMetrics[centreName];
+  const cData = centreMetrics[centreName];
   if (!introEl.value && cData && cData.intros && cData.intros[0]) introEl.value = cData.intros[0].content;
   if (!scopeEl.value && cData && cData.scopes && cData.scopes[0]) scopeEl.value = cData.scopes[0].content;
   if (!objEl.value && cData && cData.objectives) objEl.value = cData.objectives.map(o => o.content).join('\n');
   if (!methEl.value && cData && cData.methodologies && cData.methodologies[0]) methEl.value = cData.methodologies[0].content;
 }
 
+// Department choices come from the database list (kept by the System Administrator)
+function fillDeptOptions(selected) {
+  const sel = document.getElementById('f_dept');
+  const names = lookups.departments.map(d => d.name);
+  if (selected && !names.includes(selected)) names.push(selected);
+  sel.innerHTML = '<option value="">Choose a department...</option>' +
+    names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+  sel.value = selected || '';
+}
+
+// A published finding's due date is locked: it changes only through an approved extension request
+function setDueLocked(locked) {
+  const due = document.getElementById('f_due');
+  due.disabled = locked;
+  due.title = locked ? 'Published: the due date changes only through an approved extension request' : '';
+}
+
 function openAddModal(preselectCentre) {
   document.getElementById('editRecordId').value = '';
   document.getElementById('recordForm').reset();
   document.getElementById('f_condition').innerHTML = '';
+  fillDeptOptions('');
+  setDueLocked(false);
   
   const todayIso = TODAY_STR;
   document.getElementById('f_entered').value = todayIso;
@@ -53,7 +72,8 @@ function openEditModal(findingId) {
   centreSelect.disabled = false;
 
   document.getElementById('f_engagement').value = item.engagement;
-  document.getElementById('f_dept').value = item.dept;
+  fillDeptOptions(item.dept);
+  setDueLocked(item._stage !== 'draft');
   
   document.getElementById('f_intro').value = item.intro || '';
   document.getElementById('f_scope').value = item.scope || '';
@@ -67,7 +87,7 @@ function openEditModal(findingId) {
   document.getElementById('f_progress').value = item.progress;
   document.getElementById('f_criteria').value = item.criteria || '';
   
-  document.getElementById('f_condition').innerHTML = item.condition || '';
+  document.getElementById('f_condition').innerHTML = cleanHtml(item.condition);
   setTimeout(() => {
     applyResizersToTables();
   }, 50);
@@ -93,7 +113,7 @@ function getCleanConditionHtml() {
   return clone.innerHTML;
 }
 
-document.getElementById('recordForm').addEventListener('submit', function(e) {
+document.getElementById('recordForm').addEventListener('submit', async function(e) {
   e.preventDefault();
   const editId = document.getElementById('editRecordId').value;
   const centreSelect = document.getElementById('f_centre');
@@ -120,22 +140,6 @@ document.getElementById('recordForm').addEventListener('submit', function(e) {
     notes: document.getElementById('f_notes').value
   };
 
-  if (editId) {
-    const idx = findings.findIndex(f => f.id === editId);
-    if (idx !== -1) findings[idx] = { id: editId, ...payload };
-  } else {
-    const newId = getNextId();
-    findings.push({ id: newId, ...payload });
-  }
-
-  saveToStorage();
-  closeModal('recordModal');
-  renderAllViews();
+  const saved = await saveThenRefresh(() => saveFinding(editId, payload));
+  if (saved) closeModal('recordModal');
 });
-
-function deleteRecord(id) {
-  if (!confirm('Are you sure you want to permanently delete report ' + id + '?')) return;
-  findings = findings.filter(f => f.id !== id);
-  saveToStorage();
-  renderAllViews();
-}

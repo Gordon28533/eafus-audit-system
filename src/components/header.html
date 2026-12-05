@@ -7,9 +7,17 @@
     </div>
   </div>
   <div class="header-actions">
-    <div class="autosave-pill"><span class="autosave-indicator" id="autoSaveIndicator"></span><span id="autoSaveText">Saved in browser</span></div>
-    <button class="btn-header" onclick="exportDataToPCFile()" title="Download a backup of all your work to this computer"><svg class="ic"><use href="#i-download"/></svg><span class="lbl">Save backup</span></button>
-    <button class="btn-header restore" onclick="document.getElementById('importFileInput').click()" title="Restore your work from a backup file"><svg class="ic"><use href="#i-upload"/></svg><span class="lbl">Restore backup</span></button>
-    <input type="file" id="importFileInput" style="display:none" accept=".json" onchange="importDataFromPCFile(event)">
+    <div class="autosave-pill"><span class="autosave-indicator" id="autoSaveIndicator"></span><span id="autoSaveText">Connected</span></div>
+    <!-- ACCOUNT MENU: who is signed in, change password, sign out -->
+    <div class="account">
+      <button type="button" class="account-button" onclick="toggleAccountMenu()" aria-haspopup="true">
+        <span class="account-text"><span id="accountName">—</span><span id="accountRole" class="account-role"></span></span>
+        <svg class="ic"><use href="#i-chev"/></svg>
+      </button>
+      <div class="account-menu" id="accountMenu" hidden>
+        <button type="button" onclick="openPasswordModal()"><svg class="ic"><use href="#i-lock"/></svg>Change password</button>
+        <button type="button" onclick="signOut()"><svg class="ic"><use href="#i-logout"/></svg>Sign out</button>
+      </div>
+    </div>
   </div>
 </header>

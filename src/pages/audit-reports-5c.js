@@ -31,8 +31,8 @@ function buildAllObservationsRows(findingsList) {
       </td>
       <td>
         <div style="display:flex; flex-direction:column; gap:6px;">
-          <button class="btn-small edit" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button>
-          <button class="btn-small delete" onclick="deleteRecord('${f.id}')"><svg class="ic"><use href="#i-trash"/></svg>Del</button>
+          <button class="btn-small edit edit-only" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button>
+          <button class="btn-small delete chief-only" onclick="archiveFinding('${jsStr(f.id)}')"><svg class="ic"><use href="#i-archive"/></svg>Archive</button>
         </div>
       </td>
     </tr>
@@ -47,7 +47,7 @@ function buildCriteriaRows(list) {
       <td>${escapeHtml(f.engagement)}</td>
       <td><strong>${escapeHtml(f.title)}</strong></td>
       <td style="color:var(--navy); font-size:12.5px;">${escapeHtml(f.criteria || 'N/A')}</td>
-      <td><button class="btn-small edit" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button></td>
+      <td><button class="btn-small edit edit-only" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button></td>
     </tr>
   `).join('');
 }
@@ -60,7 +60,7 @@ function buildConditionRows(list) {
       <td>${escapeHtml(f.dept)}</td>
       <td><strong>${escapeHtml(f.title)}</strong></td>
       <td style="color:var(--navy); font-size:12.5px;">${f.condition || 'N/A'}</td>
-      <td><button class="btn-small edit" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button></td>
+      <td><button class="btn-small edit edit-only" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button></td>
     </tr>
   `).join('');
 }
@@ -85,7 +85,7 @@ function buildCauseRows(list) {
       <td>${escapeHtml(f.dept)}</td>
       <td><strong>${escapeHtml(f.title)}</strong></td>
       <td style="color:var(--navy); font-size:12.5px;">${escapeHtml(f.cause || 'N/A')}</td>
-      <td><button class="btn-small edit" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button></td>
+      <td><button class="btn-small edit edit-only" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button></td>
     </tr>
   `).join('');
 }
@@ -98,7 +98,7 @@ function buildConsequenceRows(list) {
       <td>${badgeHtml('risk', f.risk)}</td>
       <td><strong>${escapeHtml(f.title)}</strong></td>
       <td style="color:var(--navy); font-size:12.5px;">${escapeHtml(f.consequence || 'N/A')}</td>
-      <td><button class="btn-small edit" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button></td>
+      <td><button class="btn-small edit edit-only" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button></td>
     </tr>
   `).join('');
 }
@@ -111,7 +111,7 @@ function buildActionRows(list) {
       <td style="white-space:nowrap">${fmtDate(f.due)}</td>
       <td><b>${f.progress}%</b></td>
       <td style="color:var(--navy); font-size:12.5px;">${escapeHtml(f.notes || 'N/A')}</td>
-      <td><button class="btn-small edit" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button></td>
+      <td><button class="btn-small edit edit-only" onclick="openEditModal('${f.id}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button></td>
     </tr>
   `).join('');
 }

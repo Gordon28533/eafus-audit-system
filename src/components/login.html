@@ -1,0 +1,15 @@
+<!-- LOGIN SCREEN: covers the app until someone signs in. There is no public sign-up:
+     accounts are created by the System Administrator. -->
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" id="loginForm" novalidate>
+    <div class="login-brand"><div class="brand-mark">AF</div><span>EAFUS <small>{{VERSION}}</small></span></div>
+    <h2>Sign in</h2>
+    <p class="login-sub">Enterprise Multi-Centre Audit Findings Unified System</p>
+    <div class="form-row"><label for="loginEmail">Work email</label><input class="input" id="loginEmail" type="email" autocomplete="username" required></div>
+    <div class="form-row"><label for="loginPassword">Password</label><input class="input" id="loginPassword" type="password" autocomplete="current-password" required></div>
+    <div class="login-error" id="loginError" role="alert"></div>
+    <button class="btn login-submit" type="submit" id="loginButton">Sign in</button>
+    <p class="login-help">Forgot your password or need an account? Contact the System Administrator.</p>
+  </form>
+</div>
+

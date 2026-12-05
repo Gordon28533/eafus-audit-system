@@ -1,0 +1,42 @@
+/* Login screen, account menu, role-based hiding and the extra status badges (v3.0). */
+
+/* LOGIN */
+.login-screen { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px;
+  background: radial-gradient(1200px 600px at 20% -10%, #1d4b80 0%, transparent 60%), var(--brand); }
+.login-card { width: 100%; max-width: 400px; background: var(--card); border-radius: 14px; padding: 32px 32px 26px; box-shadow: 0 24px 48px -12px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 14px; }
+.login-brand { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--brand); }
+.login-brand .brand-mark { color: #fff; }
+.login-brand small { font-weight: 500; color: var(--muted); font-size: 11px; margin-left: 4px; }
+.login-card h2 { font-size: 22px; font-weight: 650; letter-spacing: -.01em; margin-top: 6px; }
+.login-sub { color: var(--muted); font-size: 13px; margin-top: -10px; }
+.login-error { color: var(--red); font-size: 13px; min-height: 18px; }
+.login-submit { width: 100%; justify-content: center; height: 40px; }
+.login-help { color: var(--muted); font-size: 12px; text-align: center; }
+
+/* ACCOUNT MENU (header). The header sits above the sticky tab bar so the menu can open over it. */
+.header { position: relative; z-index: 60; }
+.account { position: relative; }
+.account-button { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px 0 12px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: #fff; cursor: pointer; text-align: left; }
+.account-button:hover { background: rgba(255,255,255,.16); }
+.account-text { display: flex; flex-direction: column; line-height: 1.2; font-size: 12.5px; font-weight: 600; }
+.account-role { font-size: 11px; font-weight: 500; color: #a9bdd6; }
+.account-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 200px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 6px; z-index: 50; }
+.account-menu button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; background: none; border-radius: var(--radius-sm); color: var(--ink-2); font-size: 13px; cursor: pointer; }
+.account-menu button:hover { background: var(--head); color: var(--ink); }
+
+/* SAVE STATUS: red dot when a change was refused */
+.autosave-indicator.failed { background: #f04438; box-shadow: 0 0 0 3px rgba(240,68,56,.25); }
+
+/* ROLE-BASED HIDING (screen only; the database enforces the real rules) */
+body:not(.can-edit) .edit-only, body:not(.is-chief) .chief-only, body:not(.can-post) .post-only { display: none !important; }
+
+/* NOTICE for roles with no audit pages (System Administrator, until User & Access is built) */
+.no-pages { max-width: 560px; margin: 60px auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; text-align: center; color: var(--ink-2); }
+.no-pages h3 { font-size: 17px; margin-bottom: 6px; color: var(--ink); }
+
+/* EXTRA STATUS BADGES */
+.badge.draft { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-line); }
+.badge.review { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-line); }
+.last-note { display: block; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+@media print { .login-screen, .account { display: none !important; } }

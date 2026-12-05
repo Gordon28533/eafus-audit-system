@@ -38,8 +38,7 @@ function renderMlTable() {
       <td>
         <div style="display:flex; gap:4px; align-items:center;">
           <button class="btn-small edit" onclick="previewMlLetter('${jsStr(item.ref)}')"><svg class="ic"><use href="#i-eye"/></svg>Preview</button>
-          <button class="btn-small edit" onclick="openEditMlModal('${jsStr(item.ref)}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button>
-          <button class="btn-small delete" onclick="deleteMlRecord('${jsStr(item.ref)}')"><svg class="ic"><use href="#i-trash"/></svg>Del</button>
+          <button class="btn-small edit edit-only" onclick="openEditMlModal('${jsStr(item.ref)}')"><svg class="ic"><use href="#i-edit"/></svg>Edit</button>
         </div>
       </td>
     `;
@@ -176,7 +175,7 @@ function toggleSelectAllMlFindings(masterChk) {
   document.querySelectorAll('.ml-finding-chk').forEach(chk => chk.checked = masterChk.checked);
 }
 
-document.getElementById('mlForm').addEventListener('submit', function(e) {
+document.getElementById('mlForm').addEventListener('submit', async function(e) {
   e.preventDefault();
   const editRef = document.getElementById('editMlRef').value;
   
@@ -200,25 +199,7 @@ document.getElementById('mlForm').addEventListener('submit', function(e) {
     return;
   }
 
-  if (editRef) {
-    const idx = mlRecords.findIndex(x => x.ref === editRef);
-    if (idx !== -1) mlRecords[idx] = payload;
-  } else {
-    mlRecords.push(payload);
-  }
-
   activeSelectedMlRef = payload.ref;
-  saveToStorage();
-  closeModal('mlModal');
-  renderMlTable();
+  const saved = await saveThenRefresh(() => saveLetter(editRef, payload));
+  if (saved) closeModal('mlModal');
 });
-
-function deleteMlRecord(refId) {
-  if (!confirm('Are you sure you want to delete Management Letter ' + refId + '?')) return;
-  mlRecords = mlRecords.filter(x => x.ref !== refId);
-  if (activeSelectedMlRef === refId) {
-    activeSelectedMlRef = mlRecords.length > 0 ? mlRecords[0].ref : null;
-  }
-  saveToStorage();
-  renderMlTable();
-}

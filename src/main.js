@@ -1,10 +1,7 @@
-// Starts the app once the page has loaded.
+// Starts the app once the page has loaded: if someone is already signed in, go straight in; otherwise show the login screen.
 
-// INITIAL STARTUP SEQUENCE
-window.addEventListener('DOMContentLoaded', () => {
-  loadStoredFindings();
-  applyBackupNotice();
+window.addEventListener('DOMContentLoaded', async () => {
   const asOf = document.getElementById('asOfDate');
   if (asOf) asOf.textContent = 'As of ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  renderAllViews();
+  await enterApp();
 });
