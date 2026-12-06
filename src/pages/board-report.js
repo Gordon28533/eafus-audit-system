@@ -8,12 +8,12 @@ function populateCompilePrintSelector() {
 
   let html = `
     <optgroup label="Consolidated Board Suites">
-      <option value="all">Consolidated Board Report (All 4 Takeover Centres)</option>
+      <option value="all">Consolidated Board Report (Head Office &amp; 3 Takeover Centres)</option>
     </optgroup>
-    <optgroup label="Single Centre Reports (All Metrics 1 to 5)">
-      <option value="centre-Kumasi">Kumasi Centre Full Report</option>
-      <option value="centre-Tema">Tema Centre Full Report</option>
-      <option value="centre-Takoradi">Takoradi Centre Full Report</option>
+    <optgroup label="Single Location Reports (All Metrics 1 to 5)">
+      <option value="centre-Kumasi">Kumasi Takeover Centre Full Report</option>
+      <option value="centre-Tema">Tema Takeover Centre Full Report</option>
+      <option value="centre-Takoradi">Takoradi Takeover Centre Full Report</option>
       <option value="centre-Head Office">Head Office (Accra) Full Report</option>
     </optgroup>
     <optgroup label="Individual Finding / Observation Reports">
@@ -161,7 +161,7 @@ function renderCompiledReport() {
     sectionsHtml += `
       <div class="report-section printable-target-unit" style="border:1px solid var(--border); padding:24px; border-radius:8px; margin-bottom:24px;">
         <h3 style="color:var(--blue); font-size:17px; border-bottom:2px solid var(--border); padding-bottom:6px; margin-bottom:12px;">
-          ${targetCentres.length > 1 ? `${idx + 1}. ` : ''}${c} Takeover Centre Audit Suite
+          ${targetCentres.length > 1 ? `${idx + 1}. ` : ''}${escapeHtml(locationLabel(c))} Audit Suite
         </h3>
         
         <div style="margin-bottom:10px;">
@@ -199,7 +199,8 @@ function renderCompiledReport() {
   container.innerHTML = `
     <div style="text-align:center; margin-bottom:24px; border-bottom:3px solid var(--navy); padding-bottom:12px;">
       <h1 style="font-size:22px; color:var(--navy); font-weight:800; text-transform:uppercase;">${bannerTitle}</h1>
-      <p style="font-size:12px; font-weight:600; color:var(--muted); margin-top:4px;">KUMASI, TEMA, TAKORADI &amp; HEAD OFFICE (ACCRA)</p>
+      <p style="font-size:12px; font-weight:600; color:var(--muted); margin-top:4px;">${targetCentres.length === 1 ? escapeHtml(locationLabel(targetCentres[0]).toUpperCase()) : 'HEAD OFFICE (ACCRA) &amp; KUMASI, TEMA, TAKORADI TAKEOVER CENTRES'}</p>
+      <p style="font-size:11.5px; color:var(--muted); margin-top:2px;">Prepared by the Audit Department, Head Office (Accra)</p>
     </div>
     ${sectionsHtml}
   `;

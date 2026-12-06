@@ -7,6 +7,12 @@ function fmtDate(d) {
   if (!m) return escapeHtml(d || '—');
   return Number(m[3]) + '\u00a0' + MONTHS[Number(m[2]) - 1] + '\u00a0' + m[1];
 }
+// Full name of a location. Head Office (Accra) is not a takeover centre: its own Audit Department
+// audits Head Office itself and the three takeover centres (Kumasi, Tema, Takoradi).
+function locationLabel(name) {
+  return name === 'Head Office' ? 'Head Office (Accra)' : name + ' Takeover Centre';
+}
+
 function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
 
 function badgeHtml(type, val) {
