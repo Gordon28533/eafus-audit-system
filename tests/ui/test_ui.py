@@ -6,7 +6,10 @@ import base64, json, os, re, sys, time
 from urllib.parse import urlparse, parse_qs, unquote
 from playwright.sync_api import sync_playwright
 
-APP = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'dist', 'EAFUS.html'))  # run `npm run build` first
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+APP_FILE = os.path.join(ROOT, 'dist', 'EAFUS.html')  # run `npm run build` first
+APP = 'https://eafus.test/'  # served with the same security headers Vercel sends (from vercel.json)
+SITE_HEADERS = {h['key']: h['value'] for h in json.load(open(os.path.join(ROOT, 'vercel.json')))['headers'][0]['headers']}
 BASE = 'https://fbacliiytwuaohaxpoyq.supabase.co'
 results = []
 def check(name, ok, detail=''):
@@ -98,6 +101,14 @@ class Fake:
             return send([{'id': q.get('id', ['eq.' + new_id])[0][3:]}], 201 if m == 'POST' else 200)
         return route.fulfill(status=404, body='')
 
+def wait_js(page, expr, timeout=10):
+    # Polls from outside the page: the site's security policy (no 'unsafe-eval') blocks Playwright's in-page waiting.
+    end = time.time() + timeout
+    while time.time() < end:
+        if page.evaluate(expr): return
+        page.wait_for_timeout(100)
+    raise TimeoutError('timed out waiting for: ' + expr)
+
 def visible_tabs(page): return page.eval_on_selector_all('.tab[data-tab]', "els => els.filter(e => e.offsetParent !== null).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(e => e.dataset.tab)")
 def count_visible(page, sel): return page.eval_on_selector_all(sel, "els => els.filter(e => e.offsetParent !== null).length")
 
@@ -109,6 +120,8 @@ with sync_playwright() as p:
     def new_page():
         fake = Fake(); ctx = browser.new_context(); page = ctx.new_page()
         page.route(BASE + '/**', fake.handle)
+        page.route(APP + '**', lambda r: r.fulfill(status=200, body=open(APP_FILE, encoding='utf-8').read(),
+                                                  headers={**SITE_HEADERS, 'content-type': 'text/html; charset=utf-8'}))
         errors, dialogs = [], []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: errors.append(m.text) if m.type == 'error' and 'Failed to load resource' not in m.text else None)
@@ -123,10 +136,10 @@ with sync_playwright() as p:
     fake, page, errors, dialogs = new_page()
     check('login screen shows before sign-in', page.is_visible('#loginForm'))
     login(page, 'chief@x.gh', 'wrong')
-    page.wait_for_function("document.getElementById('loginError').textContent.length > 0")
+    wait_js(page, "document.getElementById('loginError').textContent.length > 0")
     check('wrong password gives a clear message', 'not correct' in page.inner_text('#loginError'), page.inner_text('#loginError'))
     login(page, 'noprofile@x.gh')
-    page.wait_for_function("document.getElementById('loginError').textContent.includes('no active')")
+    wait_js(page, "document.getElementById('loginError').textContent.includes('no active')")
     check('account without a profile is refused with explanation', page.is_visible('#loginForm'), page.inner_text('#loginError'))
 
     # ---- Chief Auditor ----
@@ -150,7 +163,7 @@ with sync_playwright() as p:
     check('Reset Sample Data is gone', page.locator('text=Reset Sample Data').count() == 0)
     check('header backup buttons are gone', page.locator('text=Restore backup').count() == 0)
 
-    page.click('#masterTableBody button:has-text("Publish")'); page.wait_for_function("document.getElementById('autoSaveText').textContent.startsWith('Saved')")
+    page.click('#masterTableBody button:has-text("Publish")'); wait_js(page, "document.getElementById('autoSaveText').textContent.startsWith('Saved')")
     w = [x for x in fake.writes if x[1] == 'findings'][-1]
     check('Publish sends status=open for the draft only', w[0] == 'PATCH' and w[2] == {'status': 'open'} and w[3].get('id') == 'eq.f2', w)
 
@@ -158,14 +171,14 @@ with sync_playwright() as p:
     check('published finding has its due date locked', page.is_disabled('#f_due'))
     check('department is a dropdown with the database list', page.eval_on_selector('#f_dept', "e => e.tagName") == 'SELECT' and page.input_value('#f_dept') == 'Inventory Control')
     page.fill('#f_title', 'Edited title'); page.fill('#f_progress', '45'); page.fill('#f_intro', 'New intro')
-    page.click('#recordForm button[type=submit]'); page.wait_for_function("document.getElementById('recordModal').style.display === 'none'")
+    page.click('#recordForm button[type=submit]'); wait_js(page, "document.getElementById('recordModal').style.display === 'none'")
     fw = [x for x in fake.writes if x[1] == 'findings'][-1]; ew = [x for x in fake.writes if x[1] == 'engagements'][-1]
     check('edit sends title, keeps due date out, moves open->in_progress', fw[0] == 'PATCH' and fw[2]['title'] == 'Edited title' and 'due_on' not in fw[2] and fw[2]['status'] == 'in_progress' and fw[2]['department_id'] == 'd2', fw)
     check('edit updates the shared engagement intro', ew[0] == 'PATCH' and ew[2]['intro'] == 'New intro' and ew[3]['id'] == 'eq.e1', ew)
     check('saved Condition is cleaned before sending', 'onerror' not in fw[2]['condition_html'] and 'script' not in fw[2]['condition_html'], fw[2]['condition_html'])
 
     page.evaluate("openEditModal('AF-001')"); page.fill('#f_progress', '100')
-    page.click('#recordForm button[type=submit]'); page.wait_for_function("document.getElementById('recordModal').style.display === 'none'")
+    page.click('#recordForm button[type=submit]'); wait_js(page, "document.getElementById('recordModal').style.display === 'none'")
     check('progress 100 closes a published finding', [x for x in fake.writes if x[1] == 'findings'][-1][2]['status'] == 'closed')
 
     page.evaluate("openAddModal()")
@@ -174,7 +187,7 @@ with sync_playwright() as p:
     page.fill('#f_title', 'New finding'); page.select_option('#f_risk', 'Medium'); page.fill('#f_due', '2027-06-30'); page.fill('#f_progress', '0')
     n_before = len(fake.writes)
     page.click('#recordForm button[type=submit]'); page.click('#recordForm button[type=submit]', force=True, no_wait_after=True) if page.is_visible('#recordModal') else None
-    page.wait_for_function("document.getElementById('recordModal').style.display === 'none'")
+    wait_js(page, "document.getElementById('recordModal').style.display === 'none'")
     posts = [x for x in fake.writes[n_before:] if x[1] == 'findings' and x[0] == 'POST']
     check('new finding is created once, as a draft, with due date', len(posts) == 1 and posts[0][2]['status'] == 'draft' and posts[0][2]['due_on'] == '2027-06-30' and posts[0][2]['centre_id'] == C['TEM'], posts)
     check('new audit name creates an engagement', any(x[0] == 'POST' and x[1] == 'engagements' and x[2]['title'] == 'Brand New Audit' for x in fake.writes[n_before:]))
@@ -188,20 +201,20 @@ with sync_playwright() as p:
     page.click('.tab[data-tab="map"]'); page.evaluate("openMapModal()")
     page.fill('#map_ref', 'MAP-002'); page.select_option('#map_accepted', 'N'); page.fill('#map_office', 'HR')
     page.fill('#map_recommendation', 'r'); page.fill('#map_comments', 'c'); page.fill('#map_actions', 'a')
-    page.click('#mapForm button[type=submit]'); page.wait_for_function("document.getElementById('mapModal').style.display === 'none'")
+    page.click('#mapForm button[type=submit]'); wait_js(page, "document.getElementById('mapModal').style.display === 'none'")
     aw = [x for x in fake.writes if x[1] == 'action_plans'][-1]
     check('action plan add sends accepted=false, priority and date', aw[0] == 'POST' and aw[2]['accepted'] is False and aw[2]['priority'] == 'Medium' and aw[2]['ref'] == 'MAP-002', aw)
 
     page.click('.tab[data-tab="managementletter"]')
     check('letters have no Delete button', page.locator('#sheet-managementletter button:has-text("Del")').count() == 0)
     page.evaluate("openEditMlModal('ML-01')"); page.fill('#ml_subject', 'New subject')
-    page.click('#mlForm button[type=submit]'); page.wait_for_function("document.getElementById('mlModal').style.display === 'none'")
+    page.click('#mlForm button[type=submit]'); wait_js(page, "document.getElementById('mlModal').style.display === 'none'")
     lw = [x for x in fake.writes if x[1] in ('management_letters', 'letter_findings')][-3:]
     check('letter edit updates letter then relinks findings', [x[0] + ':' + x[1] for x in lw] == ['PATCH:management_letters', 'DELETE:letter_findings', 'POST:letter_findings'] and lw[0][2]['status'] == 'issued' and lw[2][2] == [{'letter_id': 'l1', 'finding_id': 'f1'}], lw)
 
     page.click('.tab[data-tab="internalreport"]')
     page.evaluate("openAddCentreMetricItemModal('Kumasi', 'scopes')"); page.fill('#cm_title_input', 'Scope A'); page.fill('#cm_content_input', 'Body')
-    page.click('#centreMetricForm button[type=submit]'); page.wait_for_function("document.getElementById('centreMetricModal').style.display === 'none'")
+    page.click('#centreMetricForm button[type=submit]'); wait_js(page, "document.getElementById('centreMetricModal').style.display === 'none'")
     sw = [x for x in fake.writes if x[1] == 'report_sections'][-1]
     check('report section add goes to database with centre id', sw[0] == 'POST' and sw[2] == {'centre_id': C['KUM'], 'section': 'scopes', 'title': 'Scope A', 'content': 'Body', 'sort': 0}, sw)
 
@@ -228,7 +241,7 @@ with sync_playwright() as p:
     inp = page.locator('#selfServiceTableBody input').first
     check('note box is empty (no longer overwrites agreed action)', inp.input_value() == '')
     check('last note shown under the box', 'Newest note' in page.inner_text('#selfServiceTableBody'))
-    inp.fill('Fixed the racks'); inp.press('Enter'); page.wait_for_function("document.getElementById('autoSaveText').textContent.startsWith('Saved')")
+    inp.fill('Fixed the racks'); inp.press('Enter'); wait_js(page, "document.getElementById('autoSaveText').textContent.startsWith('Saved')")
     rw = [x for x in fake.writes if x[0] == 'RPC']
     check('note goes through submit_update for the right finding', rw and rw[-1][1] == 'submit_update' and rw[-1][2] == {'p_finding': 'f1', 'p_note': 'Fixed the racks'}, rw)
     check('focal person direct writes: none', not [x for x in fake.writes if x[0] in ('POST', 'PATCH', 'DELETE')])

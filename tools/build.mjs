@@ -27,7 +27,8 @@ export function build({ dev = false } = {}) {
   const js = [];
   html = html.replace(/<script src="((?!https?:)[\w./-]+)"><\/script>\n?/g, (_, rel) => {
     // '<!--' and '</script' inside code would confuse the browser's HTML reader, so they are written a safe way
-    const code = read(rel).trimEnd().replaceAll('<!--', '<\\!--').replaceAll('</script', '<\\/script');
+    const code = read(rel).trimEnd().replaceAll('<!--', '<\\!--').replaceAll('</script', '<\\/script')
+      .replace(/^\/\/# sourceMappingURL=.*$/gm, ''); // no links to debug files that do not exist
     js.push(`// ---- ${rel} ----\n${code}`);
     return '';
   });
